@@ -1,7 +1,7 @@
 (nandishwarsingh_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		Content-Security-Policy "default-src 'none'; style-src 'sha256-ah+/Mc91Arott+p8LhIM5qP6Rux0upEiutrHs+yD2Ag='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-ah+/Mc91Arott+p8LhIM5qP6Rux0upEiutrHs+yD2Ag='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "same-origin"
