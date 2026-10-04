@@ -1,0 +1,42 @@
+nandishwarsingh.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'none'; style-src 'sha256-ah+/Mc91Arott+p8LhIM5qP6Rux0upEiutrHs+yD2Ag='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		Cache-Control "no-cache"
+		-Server
+	}
+
+	root * /srv/nandishwarsingh-web
+
+	handle /contact/send {
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy host.containers.internal:8083
+	}
+
+	handle {
+		@unsafe not method GET HEAD
+		header @unsafe Allow "GET, HEAD"
+		respond @unsafe 405
+		file_server
+	}
+
+	handle_errors 404 {
+		root * /srv/nandishwarsingh-web
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.nandishwarsingh.com {
+	redir https://nandishwarsingh.com{uri} permanent
+}

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+host=badal-core
+web=/srv/nandishwarsingh-web
+backups=/var/backups/nandishwarsingh
+binary=/usr/local/bin/nandishwarsingh-contact
+
+cd "$(dirname "$0")/.."
+
+go test ./...
+hash=$(go run ./cmd/build | sed -n 's/^csp-style-hash: //p')
+
+live_csp=$(curl -fsSI https://nandishwarsingh.com/ | tr -d '\r' | grep -i '^content-security-policy:' || true)
+case $live_csp in
+  *"$hash"*) ;;
+  *) echo "The live CSP does not allow $hash. Update style-src in the Caddy block first." >&2; exit 1 ;;
+esac
+
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags=-s -o bin/nandishwarsingh-contact ./cmd/contact
+
+ssh "$host" "mkdir -p $backups && cp -a $web $backups/\$(date +%Y%m%d%H%M%S) && ls -1dt $backups/* | tail -n +6 | xargs -r rm -rf"
+rsync -rlt --delete public/ "$host:$web/"
+
+if ! ssh "$host" "cmp -s $binary -" < bin/nandishwarsingh-contact; then
+  scp -q bin/nandishwarsingh-contact "$host:$binary.new"
+  ssh "$host" "chmod 755 $binary.new && mv $binary.new $binary && restorecon $binary && systemctl restart nandishwarsingh-contact"
+fi
+
+echo "Deployed https://nandishwarsingh.com"

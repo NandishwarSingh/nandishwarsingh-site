@@ -1,0 +1,42 @@
+[Unit]
+Description=nandishwarsingh.com contact form
+After=network-online.target badal-network.service caddy.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/nandishwarsingh-contact -addr 10.89.0.1:8083 -store /var/lib/nandishwarsingh-contact/messages.jsonl
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+StateDirectory=nandishwarsingh-contact
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+MemoryMax=64M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
