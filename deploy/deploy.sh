@@ -17,7 +17,7 @@ case $live_csp in
   *) echo "The live CSP does not allow $hash. Update style-src in the Caddy block first." >&2; exit 1 ;;
 esac
 
-GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags=-s -o bin/nandishwarsingh-contact ./cmd/contact
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=-s -o bin/nandishwarsingh-contact ./cmd/contact
 
 ssh "$host" "mkdir -p $backups && cp -a $web $backups/\$(date +%Y%m%d%H%M%S) && ls -1dt $backups/* | tail -n +6 | xargs -r rm -rf"
 rsync -rlt --delete public/ "$host:$web/"
