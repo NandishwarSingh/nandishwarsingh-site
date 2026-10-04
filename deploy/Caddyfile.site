@@ -1,18 +1,21 @@
-nandishwarsingh.com {
-	encode zstd gzip
-
+(nandishwarsingh_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		Content-Security-Policy "default-src 'none'; style-src 'sha256-ah+/Mc91Arott+p8LhIM5qP6Rux0upEiutrHs+yD2Ag='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
-		Referrer-Policy "no-referrer"
+		Referrer-Policy "same-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		Cross-Origin-Opener-Policy "same-origin"
 		Cross-Origin-Resource-Policy "same-origin"
 		Cache-Control "no-cache"
 		-Server
 	}
+}
+
+nandishwarsingh.com {
+	encode zstd gzip
+	import nandishwarsingh_headers
 
 	root * /srv/nandishwarsingh-web
 
@@ -30,13 +33,25 @@ nandishwarsingh.com {
 		file_server
 	}
 
-	handle_errors 404 {
-		root * /srv/nandishwarsingh-web
-		rewrite * /404.html
-		file_server
+	handle_errors {
+		import nandishwarsingh_headers
+
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			root * /srv/nandishwarsingh-web
+			rewrite * /404.html
+			file_server {
+				status 404
+			}
+		}
+
+		handle {
+			respond "{err.status_code} {err.status_text}" {err.status_code}
+		}
 	}
 }
 
 www.nandishwarsingh.com {
+	import nandishwarsingh_headers
 	redir https://nandishwarsingh.com{uri} permanent
 }
