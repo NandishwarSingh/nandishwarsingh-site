@@ -1,0 +1,86 @@
+{
+  "name": "Nandishwar Singh",
+  "url": "https://nandishwarsingh.com",
+  "headline": "A one-line description of what you do goes here.",
+  "summary": "A short paragraph about you goes here. Two or three sentences on what you build, what you care about and what you are working on right now.",
+  "email": "name@example.com",
+  "github": "https://github.com/NandishwarSingh",
+  "interests": [
+    "Interest one",
+    "Interest two",
+    "Interest three",
+    "Interest four"
+  ],
+  "research": [
+    "Research area one",
+    "Research area two",
+    "Research area three"
+  ],
+  "projects": [
+    {
+      "name": "simple-lang",
+      "url": "https://github.com/NandishwarSingh/simple-lang",
+      "lang": "C",
+      "about": "A small systems programming language that compiles to native code via an embedded QBE backend."
+    },
+    {
+      "name": "badal",
+      "url": "https://github.com/NandishwarSingh/badal",
+      "lang": "Go",
+      "about": "Personal cloud platform: self-hosted sync, notes, files and email-to-calendar across a VPS and a GPU node."
+    },
+    {
+      "name": "nDB",
+      "url": "https://github.com/NandishwarSingh/nDB",
+      "lang": "C",
+      "about": "A high-performance database written in C."
+    },
+    {
+      "name": "crispcast",
+      "url": "https://github.com/NandishwarSingh/crispcast",
+      "lang": "JavaScript",
+      "about": "Real-time video super-resolution for any HTML5 video, on WebGPU."
+    },
+    {
+      "name": "protocale",
+      "url": "https://github.com/NandishwarSingh/protocale",
+      "lang": "JavaScript",
+      "about": "A demand-driven video transfer protocol: watch and seek a file while it is still uploading."
+    },
+    {
+      "name": "chitra-video-editor",
+      "url": "https://github.com/NandishwarSingh/chitra-video-editor",
+      "lang": "TypeScript",
+      "about": "Browser-native AI video editor with chat editing, auto-subtitles and SAM2 rotoscoping."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Role title",
+      "org": "Company one",
+      "years": "2025 - now",
+      "about": "One line on what you did there."
+    },
+    {
+      "role": "Role title",
+      "org": "Company two",
+      "years": "2024 - 2025",
+      "about": "One line on what you did there."
+    }
+  ],
+  "education": [
+    {
+      "what": "Degree name",
+      "where": "University name",
+      "years": "2023 - 2026"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "first-post",
+      "title": "First post title",
+      "date": "2026-10-05",
+      "description": "A one-line summary of the first post."
+    }
+  ]
+}

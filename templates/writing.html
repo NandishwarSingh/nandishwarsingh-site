@@ -1,0 +1,6 @@
+{{define "main"}}
+<h1>Writing</h1>
+<ul>
+{{range .Site.Posts}}<li><a href="/writing/{{.Slug}}/">{{.Title}}</a> <time datetime="{{.Date}}">{{.Date}}</time></li>
+{{end}}</ul>
+{{end}}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.Description}}">
+{{if .NoIndex}}<meta name="robots" content="noindex">
+{{else}}<link rel="canonical" href="{{.URL}}">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:url" content="{{.URL}}">
+<meta property="og:type" content="website">
+{{end}}<link rel="icon" href="data:,">
+<style>{{.CSS}}</style>
+</head>
+<body>
+<header>
+<a href="/">{{.Site.Name}}</a>
+<nav><a href="/writing/">Writing</a><a href="/resume/">Resume</a><a href="/contact/">Contact</a></nav>
+</header>
+<main>
+{{template "main" .}}
+</main>
+<footer><a href="{{.Site.GitHub}}">GitHub</a><a href="mailto:{{.Site.Email}}">Email</a></footer>
+</body>
+</html>

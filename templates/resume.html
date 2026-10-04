@@ -1,0 +1,22 @@
+{{define "main"}}
+<h1>{{.Site.Name}}</h1>
+<p>{{.Site.Headline}}</p>
+<p><small>{{.Site.Email}} · {{bare .Site.URL}} · {{bare .Site.GitHub}}</small></p>
+<p class="np"><small>Print this page to save it as a PDF.</small></p>
+<h2>Experience</h2>
+<ul>
+{{range .Site.Experience}}<li>{{.Role}}, {{.Org}} <small>{{.Years}}</small><br>{{.About}}</li>
+{{end}}</ul>
+<h2>Projects</h2>
+<ul>
+{{range .Site.Projects}}<li><a href="{{.URL}}">{{.Name}}</a> <small>{{.Lang}}</small><br>{{.About}}</li>
+{{end}}</ul>
+<h2>Research areas</h2>
+<ul>
+{{range .Site.Research}}<li>{{.}}</li>
+{{end}}</ul>
+<h2>Education</h2>
+<ul>
+{{range .Site.Education}}<li>{{.What}}, {{.Where}} <small>{{.Years}}</small></li>
+{{end}}</ul>
+{{end}}

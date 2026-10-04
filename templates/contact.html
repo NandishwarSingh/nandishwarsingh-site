@@ -1,0 +1,11 @@
+{{define "main"}}
+<h1>Contact</h1>
+<p>Send a message and I will get back to you by email.</p>
+<form method="post" action="/contact/send">
+<label for="n">Name</label><input id="n" name="name" required maxlength="100" autocomplete="name">
+<label for="e">Email</label><input id="e" name="email" type="email" required maxlength="254" autocomplete="email">
+<label for="m">Message</label><textarea id="m" name="message" required maxlength="4000" rows="6"></textarea>
+<div class="h" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
+<button>Send</button>
+</form>
+{{end}}
