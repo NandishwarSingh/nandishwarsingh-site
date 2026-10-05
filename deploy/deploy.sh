@@ -9,13 +9,15 @@ binary=/usr/local/bin/nandishwarsingh-contact
 cd "$(dirname "$0")/.."
 
 go test ./...
-hash=$(go run ./cmd/build | sed -n 's/^csp-style-hash: //p')
+style_src=$(go run ./cmd/build | sed -n 's/^csp-style-src: //p')
 
 live_csp=$(curl -fsSI https://nandishwarsingh.com/ | tr -d '\r' | grep -i '^content-security-policy:' || true)
-case $live_csp in
-  *"$hash"*) ;;
-  *) echo "The live CSP does not allow $hash. Update style-src in the Caddy block first." >&2; exit 1 ;;
-esac
+for hash in $style_src; do
+  case $live_csp in
+    *"$hash"*) ;;
+    *) echo "The live CSP does not allow $hash. Add it to style-src in the Caddy block first." >&2; exit 1 ;;
+  esac
+done
 
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=-s -o bin/nandishwarsingh-contact ./cmd/contact
 
