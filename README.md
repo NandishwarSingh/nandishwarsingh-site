@@ -28,7 +28,7 @@ go test ./...
 deploy/deploy.sh
 ```
 
-If `templates/style.css` changed, put the new `csp-style-hash` from the build into `style-src` in the server's Caddy block first. The script stops until they match.
+If any `templates/style*.css` changed, put the `csp-style-src` line from the build into `style-src` in the server's Caddy block first. The script stops until they match.
 
 ## Messages
 

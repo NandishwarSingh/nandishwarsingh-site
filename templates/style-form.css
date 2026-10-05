@@ -1,0 +1,4 @@
+label{display:block;margin-top:1rem}
+input,textarea,button{border:1px solid var(--m);padding:.5rem;width:100%;background:var(--b)}
+button{width:auto;margin-top:1rem;padding:.5rem 1.25rem;background:var(--t);color:var(--b);cursor:pointer}
+.h{display:none}

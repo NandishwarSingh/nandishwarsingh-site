@@ -1,0 +1,24 @@
+{{define "main"}}
+<h1>{{.Site.Headline}}</h1>
+<p>{{.Site.Summary}}</p>
+<h2>Projects</h2>
+<ul>
+{{range .Site.Projects}}<li><a href="/projects/{{.Slug}}/"><b>{{.Name}}</b><i></i><small>{{.Lang}} · {{year .Started}}</small></a></li>
+{{end}}</ul>
+<h2>Research</h2>
+<ul>
+{{range .Site.Research}}<li><a href="/research/{{.Slug}}/"><b>{{.Title}}</b><i></i></a></li>
+{{end}}</ul>
+<h2>Work</h2>
+<ul>
+{{range .Site.Work}}<li><a href="/work/{{.Slug}}/"><b>{{.Org}}</b><i></i><small>{{.Years}}</small></a></li>
+{{end}}</ul>
+<h2>Writing</h2>
+<ul>
+{{range .Site.Posts}}<li><a href="/writing/{{.Slug}}/"><b>{{.Title}}</b><i></i><small>{{.Date}}</small></a></li>
+{{end}}</ul>
+<h2>Interests</h2>
+<ul>
+{{range $i, $x := .Site.Interests}}<li><button popovertarget="i{{$i}}">{{$x.Name}}<i></i></button><div id="i{{$i}}" popover>{{$x.Note}}</div></li>
+{{end}}</ul>
+{{end}}

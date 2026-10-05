@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -19,22 +20,32 @@ const (
 )
 
 type site struct {
-	Name       string
-	URL        string
-	Headline   string
-	Summary    string
-	Email      string
-	GitHub     string
-	Interests  []string
-	Research   []string
-	Projects   []struct{ Name, URL, Lang, About string }
-	Experience []struct{ Role, Org, Years, About string }
-	Education  []struct{ What, Where, Years string }
-	Posts      []post
+	Name      string
+	URL       string
+	Headline  string
+	Summary   string
+	Email     string
+	GitHub    string
+	Projects  []struct{ Slug, Name, URL, Lang, Started, Updated, About, Notes string }
+	Research  []struct{ Slug, Title, About string }
+	Work      []struct{ Slug, Role, Org, Years, About string }
+	Interests []struct{ Name, Note string }
+	Education []struct{ What, Where, Years string }
+	Posts     []struct{ Slug, Title, Date, Description string }
 }
 
-type post struct {
-	Slug, Title, Date, Description string
+type fact struct{ K, V, Href string }
+
+type link struct{ Title, Href string }
+
+type item struct {
+	Section string
+	Title   string
+	Lead    string
+	Facts   []fact
+	Body    template.HTML
+	Prev    *link
+	Next    *link
 }
 
 type page struct {
@@ -45,10 +56,9 @@ type page struct {
 	Description string
 	NoIndex     bool
 	CSS         template.CSS
-	Post        *post
-	Body        template.HTML
-	Person      map[string]any
+	Item        *item
 	template    string
+	style       string
 	file        string
 }
 
@@ -74,50 +84,78 @@ func build() error {
 		return err
 	}
 
-	cssRaw, err := os.ReadFile("templates/style.css")
-	if err != nil {
-		return err
-	}
-	css := strings.ReplaceAll(strings.TrimSpace(string(cssRaw)), "\n", "")
-	sum := sha256.Sum256([]byte(css))
-	cssHash := "sha256-" + base64.StdEncoding.EncodeToString(sum[:])
-
 	pages := []page{
-		{Path: "/", template: "home", Title: s.Name, Description: s.Headline, Person: map[string]any{
-			"@context": "https://schema.org", "@type": "Person", "name": s.Name, "url": s.URL, "sameAs": []string{s.GitHub},
-		}},
-		{Path: "/writing/", template: "writing", Title: "Writing · " + s.Name, Description: "Writing by " + s.Name + "."},
-		{Path: "/resume/", template: "resume", Title: "Resume · " + s.Name, Description: "Resume of " + s.Name + "."},
-		{Path: "/contact/", template: "contact", Title: "Contact · " + s.Name, Description: "Send " + s.Name + " a message."},
+		{Path: "/", template: "index", style: "index", Title: s.Name, Description: s.Headline},
+		{Path: "/resume/", template: "resume", style: "item", Title: "Resume · " + s.Name, Description: "Resume of " + s.Name + "."},
+		{Path: "/contact/", template: "contact", style: "form", Title: "Contact · " + s.Name, Description: "Send " + s.Name + " a message."},
 		{Path: "/contact/sent/", template: "sent", Title: "Message sent · " + s.Name, Description: "Your message was sent.", NoIndex: true},
 		{Path: "/contact/error/", template: "error", Title: "Not sent · " + s.Name, Description: "Your message was not sent.", NoIndex: true},
 		{Path: "/404.html", template: "notfound", Title: "Not found · " + s.Name, Description: "Page not found.", NoIndex: true, file: "404.html"},
 	}
-	for i := range s.Posts {
-		p := &s.Posts[i]
+
+	var projects []item
+	for _, p := range s.Projects {
+		projects = append(projects, item{
+			Section: "Projects", Title: p.Name, Lead: p.About,
+			Facts: []fact{
+				{K: "Language", V: p.Lang},
+				{K: "Started", V: p.Started},
+				{K: "Updated", V: p.Updated},
+				{K: "Source", V: strings.TrimPrefix(p.URL, "https://"), Href: p.URL},
+			},
+			Body: paragraph(p.Notes),
+		})
+	}
+	var research []item
+	for _, r := range s.Research {
+		research = append(research, item{Section: "Research", Title: r.Title, Lead: r.About})
+	}
+	var work []item
+	for _, w := range s.Work {
+		work = append(work, item{
+			Section: "Work", Title: w.Org, Lead: w.About,
+			Facts: []fact{{K: "Role", V: w.Role}, {K: "When", V: w.Years}},
+		})
+	}
+	var posts []item
+	for _, p := range s.Posts {
 		body, err := os.ReadFile(filepath.Join("content/writing", p.Slug+".html"))
 		if err != nil {
 			return err
 		}
-		pages = append(pages, page{
-			Path: "/writing/" + p.Slug + "/", template: "post", Title: p.Title + " · " + s.Name,
-			Description: p.Description, Post: p, Body: template.HTML(body),
+		posts = append(posts, item{
+			Section: "Writing", Title: p.Title, Lead: p.Description,
+			Facts: []fact{{K: "Published", V: p.Date}}, Body: template.HTML(body),
 		})
 	}
+
+	pages = append(pages, section(s.Name, "/projects/", slugs(s.Projects, func(i int) string { return s.Projects[i].Slug }), projects)...)
+	pages = append(pages, section(s.Name, "/research/", slugs(s.Research, func(i int) string { return s.Research[i].Slug }), research)...)
+	pages = append(pages, section(s.Name, "/work/", slugs(s.Work, func(i int) string { return s.Work[i].Slug }), work)...)
+	pages = append(pages, section(s.Name, "/writing/", slugs(s.Posts, func(i int) string { return s.Posts[i].Slug }), posts)...)
 
 	if err := os.RemoveAll(outDir); err != nil {
 		return err
 	}
 
 	funcs := template.FuncMap{
-		"join": func(items []string) string { return strings.Join(items, " · ") },
 		"bare": func(url string) string { return strings.TrimPrefix(url, "https://") },
+		"year": func(date string) string { return date[:4] },
 	}
 	layout := template.Must(template.New("layout.html").Funcs(funcs).ParseFiles("templates/layout.html"))
 
 	var oversized []string
 	var indexable []string
+	var styleHashes []string
 	for _, p := range pages {
+		css, err := stylesheet(p.style)
+		if err != nil {
+			return err
+		}
+		sum := sha256.Sum256([]byte(css))
+		if hash := "'sha256-" + base64.StdEncoding.EncodeToString(sum[:]) + "'"; !slices.Contains(styleHashes, hash) {
+			styleHashes = append(styleHashes, hash)
+		}
 		p.Site = &s
 		p.URL = s.URL + p.Path
 		p.CSS = template.CSS(css)
@@ -160,11 +198,63 @@ func build() error {
 		return err
 	}
 
-	fmt.Println("csp-style-hash:", cssHash)
+	fmt.Println("csp-style-src:", strings.Join(styleHashes, " "))
 	if len(oversized) > 0 {
 		return fmt.Errorf("over %d bytes: %s", maxPageBytes, strings.Join(oversized, ", "))
 	}
 	return nil
+}
+
+func stylesheet(part string) (string, error) {
+	files := []string{"templates/style.css"}
+	if part != "" {
+		files = append(files, "templates/style-"+part+".css")
+	}
+	var css strings.Builder
+	for _, f := range files {
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			return "", err
+		}
+		css.WriteString(strings.ReplaceAll(strings.TrimSpace(string(raw)), "\n", ""))
+	}
+	return css.String(), nil
+}
+
+func slugs[T any](entries []T, slugOf func(int) string) []string {
+	out := make([]string, len(entries))
+	for i := range entries {
+		out[i] = slugOf(i)
+	}
+	return out
+}
+
+func section(siteName, base string, slugs []string, items []item) []page {
+	n := len(items)
+	pages := make([]page, n)
+	for i := range items {
+		it := items[i]
+		if n > 1 {
+			j := (i + 1) % n
+			it.Next = &link{Title: items[j].Title, Href: base + slugs[j] + "/"}
+		}
+		if n > 2 {
+			j := (i - 1 + n) % n
+			it.Prev = &link{Title: items[j].Title, Href: base + slugs[j] + "/"}
+		}
+		pages[i] = page{
+			Path: base + slugs[i] + "/", template: "item", style: "item", Item: &it,
+			Title: it.Title + " · " + siteName, Description: it.Lead,
+		}
+	}
+	return pages
+}
+
+func paragraph(text string) template.HTML {
+	if text == "" {
+		return ""
+	}
+	return template.HTML("<p>" + template.HTMLEscapeString(text) + "</p>")
 }
 
 func write(name string, data []byte) error {

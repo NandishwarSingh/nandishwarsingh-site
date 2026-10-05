@@ -5,67 +5,117 @@
   "summary": "A short paragraph about you goes here. Two or three sentences on what you build, what you care about and what you are working on right now.",
   "email": "name@example.com",
   "github": "https://github.com/NandishwarSingh",
-  "interests": [
-    "Interest one",
-    "Interest two",
-    "Interest three",
-    "Interest four"
-  ],
-  "research": [
-    "Research area one",
-    "Research area two",
-    "Research area three"
-  ],
   "projects": [
     {
+      "slug": "simple-lang",
       "name": "simple-lang",
       "url": "https://github.com/NandishwarSingh/simple-lang",
       "lang": "C",
-      "about": "A small systems programming language that compiles to native code via an embedded QBE backend."
+      "started": "2026-07-22",
+      "updated": "2026-07-24",
+      "about": "A small systems programming language that compiles to native code via an embedded QBE backend. ARC memory with no GC, race-free concurrency, errors as values and an auto-vectorizer.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     },
     {
+      "slug": "badal",
       "name": "badal",
       "url": "https://github.com/NandishwarSingh/badal",
       "lang": "Go",
-      "about": "Personal cloud platform: self-hosted sync, notes, files and email-to-calendar across a VPS and a GPU node."
+      "started": "2026-07-29",
+      "updated": "2026-08-30",
+      "about": "Personal cloud platform: self-hosted sync, notes, files and email-to-calendar across a VPS and a GPU node.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     },
     {
+      "slug": "ndb",
       "name": "nDB",
       "url": "https://github.com/NandishwarSingh/nDB",
       "lang": "C",
-      "about": "A high-performance database written in C."
+      "started": "2026-01-31",
+      "updated": "2026-01-31",
+      "about": "A high-performance database written in C.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     },
     {
+      "slug": "crispcast",
       "name": "crispcast",
       "url": "https://github.com/NandishwarSingh/crispcast",
       "lang": "JavaScript",
-      "about": "Real-time video super-resolution for any HTML5 video, on WebGPU."
+      "started": "2026-08-30",
+      "updated": "2026-08-30",
+      "about": "Real-time video super-resolution for any HTML5 video. FSR plus motion-compensated multi-frame super-resolution on WebGPU.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     },
     {
+      "slug": "protocale",
       "name": "protocale",
       "url": "https://github.com/NandishwarSingh/protocale",
       "lang": "JavaScript",
-      "about": "A demand-driven video transfer protocol: watch and seek a file while it is still uploading."
+      "started": "2026-08-30",
+      "updated": "2026-08-30",
+      "about": "A demand-driven video transfer protocol: watch and seek a file while it is still uploading.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     },
     {
+      "slug": "chitra",
       "name": "chitra-video-editor",
       "url": "https://github.com/NandishwarSingh/chitra-video-editor",
       "lang": "TypeScript",
-      "about": "Browser-native AI video editor with chat editing, auto-subtitles and SAM2 rotoscoping."
+      "started": "2026-05-10",
+      "updated": "2026-05-18",
+      "about": "Browser-native AI video editor with chat editing, auto-subtitles and SAM2 rotoscoping.",
+      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
     }
   ],
-  "experience": [
+  "research": [
     {
+      "slug": "area-one",
+      "title": "Research area one",
+      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
+    },
+    {
+      "slug": "area-two",
+      "title": "Research area two",
+      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
+    },
+    {
+      "slug": "area-three",
+      "title": "Research area three",
+      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
+    }
+  ],
+  "work": [
+    {
+      "slug": "company-one",
       "role": "Role title",
       "org": "Company one",
       "years": "2025 - now",
-      "about": "One line on what you did there."
+      "about": "A few sentences on what you did there and what came out of it."
     },
     {
+      "slug": "company-two",
       "role": "Role title",
       "org": "Company two",
       "years": "2024 - 2025",
-      "about": "One line on what you did there."
+      "about": "A few sentences on what you did there and what came out of it."
+    }
+  ],
+  "interests": [
+    {
+      "name": "Interest one",
+      "note": "One or two sentences on why this interests you."
+    },
+    {
+      "name": "Interest two",
+      "note": "One or two sentences on why this interests you."
+    },
+    {
+      "name": "Interest three",
+      "note": "One or two sentences on why this interests you."
+    },
+    {
+      "name": "Interest four",
+      "note": "One or two sentences on why this interests you."
     }
   ],
   "education": [

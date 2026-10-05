@@ -1,0 +1,10 @@
+{{define "main"}}
+<p class="k"><a href="/">Index</a> / {{.Item.Section}}</p>
+<h1><b>{{.Item.Title}}</b></h1>
+<p>{{.Item.Lead}}</p>
+{{with .Item.Facts}}<dl>
+{{range .}}<dt>{{.K}}</dt><dd>{{if .Href}}<a href="{{.Href}}">{{.V}}</a>{{else}}{{.V}}{{end}}</dd>
+{{end}}</dl>
+{{end}}{{.Item.Body}}
+{{if .Item.Next}}<p class="n">{{with .Item.Prev}}<a href="{{.Href}}">&larr; {{.Title}}</a>{{else}}<span></span>{{end}}<a href="{{.Item.Next.Href}}">{{.Item.Next.Title}} &rarr;</a></p>
+{{end}}{{end}}

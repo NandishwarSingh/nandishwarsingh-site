@@ -1,0 +1,7 @@
+h1 b{view-transition-name:t}
+.k{margin-bottom:1rem}
+dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.3rem 1.5rem;margin:2rem 0;padding:1rem 0;border-block:1px solid var(--r)}
+dd{overflow-wrap:anywhere}
+h2+dl{margin-top:0;border-top:0}
+.n{justify-content:space-between;margin-top:3rem}
+@media print{:root{--t:#000;--m:#444}header,footer,.np{display:none}}
