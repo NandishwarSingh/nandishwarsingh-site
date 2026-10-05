@@ -1,0 +1,78 @@
+{
+  "/": {
+    "page": "ac00a86acfd7749fae367f362cbe656efe75fdc67cc0eb4e404226b67bf44414",
+    "nonce": "2ybfsw"
+  },
+  "/404.html": {
+    "page": "476780e18bd44eab49772d845a7045f49c0c0a1559473d39b7881f3762547026",
+    "nonce": "2xrjy2"
+  },
+  "/colophon/": {
+    "page": "7a90582879878eac813b1ed7a3edfe1d0ef0f849c353150bee731406c130c2a9",
+    "nonce": "9wujya"
+  },
+  "/contact/": {
+    "page": "1a5f53e352a7227c9a9bac4b0b0294e86657431fe2760e93b8129d1938747244",
+    "nonce": "4hljos"
+  },
+  "/contact/error/": {
+    "page": "900265c9ee41ac6f6abd8eff5aacc2631d41165623fd287806f666ffa582c904",
+    "nonce": "44x6dc"
+  },
+  "/contact/sent/": {
+    "page": "387850db1383967eae16fd94d6434a2e546f31327c7ee7cd9adadef7a63f1f77",
+    "nonce": "5dcaep"
+  },
+  "/projects/badal/": {
+    "page": "15fd3ac6ed87e548d86651a7ca163f25a580af715a02b6a23363c5c55f2bd113",
+    "nonce": "5qkmh"
+  },
+  "/projects/chitra/": {
+    "page": "0300959978f0eeba47b59c59a35c41b181c6e132fadab48ac6df714fee8424c9",
+    "nonce": "4w3hx"
+  },
+  "/projects/crispcast/": {
+    "page": "37f3a071b59ca1a5932d7cdc8c305850a4efe1d12cd7659a92584083834bd4be",
+    "nonce": "393ep1"
+  },
+  "/projects/ndb/": {
+    "page": "c9c4dbcb20b48553ce5fbdb81bc281345655d9e030679408b7c6a0f1cac375f7",
+    "nonce": "aoat6"
+  },
+  "/projects/protocale/": {
+    "page": "1be52faf0d3c930a0512ea62023e4c8773e632022e8044c7f0c0a185bbc326f1",
+    "nonce": "7dglcg"
+  },
+  "/projects/simple-lang/": {
+    "page": "198aca9b79dea09c038794f3c4a25acf2d0ba2a968eab034ee33fc8a50e30d98",
+    "nonce": "b6mwg4"
+  },
+  "/research/area-one/": {
+    "page": "275cc4b8cd56ad22e14943876cd039751829e1f74131cfe4723006032cecb41e",
+    "nonce": "1e2ggi"
+  },
+  "/research/area-three/": {
+    "page": "087f42bfc26477fcc2671a1bc85d5bc5048fa45b494175fc131e407a1e07e34c",
+    "nonce": "avedi3"
+  },
+  "/research/area-two/": {
+    "page": "40b40f805178f15a6454522d2b1687a0eca654ef1ffad948b38f99401459434e",
+    "nonce": "646kec"
+  },
+  "/resume/": {
+    "page": "1f1eadd4ed09287724a307e845bc4b7019dab9c2a7024ae3e5cda397f27a3199",
+    "nonce": "8iv9nu"
+  },
+  "/work/company-one/": {
+    "page": "6aa037db17f20f0b46bd840df4e34ef9403492d1f0b635d1adfcfa5696b10ea9",
+    "nonce": "3sf4h5"
+  },
+  "/work/company-two/": {
+    "page": "309b26eedffeef072634148e65c23998ad9879bf0cdf071717a51ed9037d0d59",
+    "nonce": "fr46sk"
+  },
+  "/writing/first-post/": {
+    "page": "679ac258d06211c95abca08fc20126160d3d772977c83245157bbf20c224dee6",
+    "nonce": "5micbq"
+  }
+}

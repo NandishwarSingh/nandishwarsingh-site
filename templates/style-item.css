@@ -2,5 +2,6 @@ h1 b{view-transition-name:t;font-weight:inherit}
 .k{margin-bottom:.75em}
 dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.25em 1.5em;margin:1.5em 0}
 dd{overflow-wrap:anywhere}
+code{display:block;overflow-x:auto;white-space:pre;font:.85em/1.8 ui-monospace,monospace}
 .n{justify-content:space-between;margin-top:3em}
 @media print{:root{--t:#000;--m:#444}header,footer,.np{display:none}}

@@ -10,11 +10,19 @@ Personal site. Plain HTML pages generated from `content/`, each one under 5,000 
 
 ## Build
 
+Needs Go and the `brotli` CLI.
+
 ```sh
 go run ./cmd/build
 ```
 
-Writes the site to `public/`, prints each page's size and fails if any page is over 5,000 bytes. Preview with `python3 -m http.server -d public`.
+Writes the site to `public/` and fails if any page is over 5,000 bytes. For every page it also:
+
+- mines a nonce so the page's SHA-256 starts with seven zeros (nonces are cached in `proofs.json`, so only changed pages are mined again)
+- writes Brotli and gzip copies, plus a diff against the shared `dictionary` for browsers that support compression dictionaries
+- decompresses every copy and fails if it doesn't match the page byte for byte
+
+Preview with `python3 -m http.server -d public`.
 
 ## Test
 

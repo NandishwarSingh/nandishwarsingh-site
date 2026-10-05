@@ -1,7 +1,7 @@
 (nandishwarsingh_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-/AbDie3i5hU4BIdk5nq9JIQtxlsG+6QJ4LBUdftymZ8=' 'sha256-y8grqZvz+d45gxxuSs4NjP4wmK5xrZfgVh/AGniigm4=' 'sha256-kzphSwtxSrNlZdQChPIpPb6oNbvs50WTnb3AcxMFBgs=' 'sha256-/n4Tqy0vwZwLWxuvp9ZQuVPw6YX5+fAv3sXSAb9zxZE='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-/AbDie3i5hU4BIdk5nq9JIQtxlsG+6QJ4LBUdftymZ8=' 'sha256-6sUVJO6Gevh/aR8DGN6iGkKaD+PcXSjx5V5PciMNwnY=' 'sha256-kzphSwtxSrNlZdQChPIpPb6oNbvs50WTnb3AcxMFBgs=' 'sha256-/n4Tqy0vwZwLWxuvp9ZQuVPw6YX5+fAv3sXSAb9zxZE='; img-src data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "same-origin"
@@ -13,8 +13,25 @@
 	}
 }
 
+(nandishwarsingh_page_cache) {
+	header {
+		Cache-Control "public, max-age=300, stale-while-revalidate=86400"
+		match {
+			status 200 304
+		}
+	}
+}
+
+(nandishwarsingh_page) {
+	import nandishwarsingh_page_cache
+	header +Vary Available-Dictionary
+	file_server {
+		precompressed br gzip
+	}
+}
+
 nandishwarsingh.com {
-	encode zstd gzip
+	encode gzip
 	import nandishwarsingh_headers
 
 	root * /srv/nandishwarsingh-web
@@ -26,17 +43,43 @@ nandishwarsingh.com {
 		reverse_proxy host.containers.internal:8083
 	}
 
-	handle {
-		@unsafe not method GET HEAD
-		header @unsafe Allow "GET, HEAD"
-		respond @unsafe 405
-		header {
-			Cache-Control "public, max-age=300, stale-while-revalidate=86400"
-			match {
-				status 200 304
-			}
+	@unsafe not method GET HEAD
+	handle @unsafe {
+		header Allow "GET, HEAD"
+		respond 405
+	}
+
+	handle /dictionary {
+		header Use-As-Dictionary `match="/*", match-dest=("document")`
+		header Cache-Control "public, max-age=3600"
+		header Content-Type "application/octet-stream"
+		file_server {
+			precompressed br gzip
 		}
-		file_server
+	}
+
+	@diffable {
+		path */
+		header Accept-Encoding *dcb*
+		header_regexp dictionary Available-Dictionary ^:([A-Za-z0-9+/]{43}=):$
+	}
+	handle @diffable {
+		@diff file {path}index.html.{re.dictionary.1}.dcb
+		handle @diff {
+			rewrite * {path}index.html.{re.dictionary.1}.dcb
+			import nandishwarsingh_page_cache
+			header Content-Type "text/html; charset=utf-8"
+			header Content-Encoding dcb
+			header Vary "Accept-Encoding, Available-Dictionary"
+			file_server
+		}
+		handle {
+			import nandishwarsingh_page
+		}
+	}
+
+	handle {
+		import nandishwarsingh_page
 	}
 
 	handle_errors {
@@ -48,6 +91,7 @@ nandishwarsingh.com {
 			rewrite * /404.html
 			file_server {
 				status 404
+				precompressed br gzip
 			}
 		}
 

@@ -10,6 +10,7 @@
 <meta property="og:title" content="{{.Title}}">
 <meta property="og:description" content="{{.Description}}">
 {{end}}<link rel="icon" href="data:,">
+<link rel="compression-dictionary" href="/dictionary">
 <style>{{.CSS}}</style>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -21,6 +22,6 @@
 <main>
 {{template "main" .}}
 </main>
-<footer><a href="{{.Site.GitHub}}">GitHub</a><a href="mailto:{{.Site.Email}}">Email</a></footer>
+<footer><a href="{{.Site.GitHub}}">GitHub</a><a href="mailto:{{.Site.Email}}">Email</a><a href="/colophon/">How this site works</a></footer>
 </body>
 </html>

@@ -1,0 +1,15 @@
+{{define "main"}}
+<p class="k"><a href="/">Home</a> / Colophon</p>
+<h1><b>How this site works</b></h1>
+<p>Plain HTML, with no JavaScript, no cookies and nothing loaded from anywhere else. Every page is under 5,000 bytes.</p>
+<h2>Pages in about {{num .Stats.AverageDiff}} bytes</h2>
+<p>When you open a page in Chrome or Edge, the browser also fetches a {{num .Stats.DictionaryBytes}}-byte compression dictionary in the background. Every page after that is sent as a diff against it, so the page itself takes {{num .Stats.SmallestDiff}} to {{num .Stats.LargestDiff}} bytes, {{num .Stats.AverageDiff}} on average. Other browsers get Brotli, about {{num .Stats.AverageBrotli}} bytes a page.</p>
+<h2>Proof of work</h2>
+<p>Every page is mined so its SHA-256 starts with seven zeros. Check this one:</p>
+<p><code>curl -s {{.Site.URL}}/colophon/ \<br>  | shasum -a 256</code></p>
+<h2>Post-quantum TLS</h2>
+<p>Connections use TLS 1.3 with the X25519MLKEM768 key exchange, a hybrid built to hold up against quantum computers.</p>
+<p><code>openssl s_client -groups X25519MLKEM768 \<br>  -connect {{bare .Site.URL}}:443</code></p>
+<h2>Built and served</h2>
+<p>A small Go program builds every page, mines its proof of work and checks that every compressed copy decodes back to the exact same bytes. Caddy serves it from a server in Mumbai.</p>
+{{end}}
