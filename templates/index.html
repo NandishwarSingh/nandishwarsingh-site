@@ -3,22 +3,22 @@
 <p>{{.Site.Summary}}</p>
 <h2>Projects</h2>
 <ul>
-{{range .Site.Projects}}<li><a href="/projects/{{.Slug}}/"><b>{{.Name}}</b><i></i><small>{{.Lang}} · {{year .Started}}</small></a></li>
+{{range .Site.Projects}}<li><a href="/projects/{{.Slug}}/">{{.Name}}</a> <small>{{.Lang}}, {{year .Started}}</small><br>{{.Summary}}</li>
 {{end}}</ul>
 <h2>Research</h2>
 <ul>
-{{range .Site.Research}}<li><a href="/research/{{.Slug}}/"><b>{{.Title}}</b><i></i></a></li>
+{{range .Site.Research}}<li><a href="/research/{{.Slug}}/">{{.Title}}</a></li>
 {{end}}</ul>
 <h2>Work</h2>
 <ul>
-{{range .Site.Work}}<li><a href="/work/{{.Slug}}/"><b>{{.Org}}</b><i></i><small>{{.Years}}</small></a></li>
+{{range .Site.Work}}<li><a href="/work/{{.Slug}}/">{{.Org}}</a> <small>{{.Years}}</small><br>{{.Role}}</li>
 {{end}}</ul>
 <h2>Writing</h2>
 <ul>
-{{range .Site.Posts}}<li><a href="/writing/{{.Slug}}/"><b>{{.Title}}</b><i></i><small>{{.Date}}</small></a></li>
+{{range .Site.Posts}}<li><a href="/writing/{{.Slug}}/">{{.Title}}</a> <small>{{.Date}}</small></li>
 {{end}}</ul>
 <h2>Interests</h2>
 <ul>
-{{range $i, $x := .Site.Interests}}<li><button popovertarget="i{{$i}}">{{$x.Name}}<i></i></button><div id="i{{$i}}" popover>{{$x.Note}}</div></li>
+{{range .Site.Interests}}<li><b>{{.Name}}.</b> {{.Note}}</li>
 {{end}}</ul>
 {{end}}

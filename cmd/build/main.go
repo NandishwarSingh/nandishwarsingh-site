@@ -26,7 +26,7 @@ type site struct {
 	Summary   string
 	Email     string
 	GitHub    string
-	Projects  []struct{ Slug, Name, URL, Lang, Started, Updated, About, Notes string }
+	Projects  []struct{ Slug, Name, URL, Lang, Summary, Started, Updated, About, Notes string }
 	Research  []struct{ Slug, Title, About string }
 	Work      []struct{ Slug, Role, Org, Years, About string }
 	Interests []struct{ Name, Note string }

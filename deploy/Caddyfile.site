@@ -1,7 +1,7 @@
 (nandishwarsingh_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-yBKxlM7fb2Lp83AFarhGS1taTmF7I4/i8UzCfGZudhM=' 'sha256-Asnli4HtmW8zFsrAK8uW1Os6cxBlI+LLDpVPG9rfjLA=' 'sha256-MRE38MEba713V9CCme5hNTL0cVaxxsQsiegt6O9Mo7c=' 'sha256-/cwI7/17B+M851K+w5wuMK9u3h3yvvurD0Pt2H5mMFQ='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-/AbDie3i5hU4BIdk5nq9JIQtxlsG+6QJ4LBUdftymZ8=' 'sha256-y8grqZvz+d45gxxuSs4NjP4wmK5xrZfgVh/AGniigm4=' 'sha256-kzphSwtxSrNlZdQChPIpPb6oNbvs50WTnb3AcxMFBgs=' 'sha256-/n4Tqy0vwZwLWxuvp9ZQuVPw6YX5+fAv3sXSAb9zxZE='; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "same-origin"

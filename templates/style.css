@@ -1,16 +1,19 @@
-:root{color-scheme:light dark;--b:#fff;--t:#111;--m:#595959;--r:#d4d4d4}
-@media(prefers-color-scheme:dark){:root{--b:#0e0e0e;--t:#ececec;--m:#a3a3a3;--r:#333}}
+:root{color-scheme:light dark;--b:#fff;--t:#111;--m:#595959}
+@media(prefers-color-scheme:dark){:root{--b:#121212;--t:#e8e8e8;--m:#a8a8a8}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit}
-body{background:var(--b);color:var(--t);font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:auto;padding:2.5rem 1.25rem;counter-reset:s}
-:focus-visible{outline:2px solid}
-header,footer,h2,small,dt,.k{font:.75rem/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-small,dt,.k,footer,h2:before{color:var(--m)}
-header{display:flex;justify-content:space-between;padding-bottom:.75rem;border-bottom:1px solid;margin-bottom:3rem;font-weight:600}
-header a,li a,.n a{text-decoration:none}
-nav,footer,.n{display:flex;gap:1.5rem}
-h1{font:2.1rem/1.15 ui-serif,Georgia,serif;margin-bottom:1rem}
-p+p{margin-top:1rem}
-h2{margin:3rem 0 .4rem;padding-bottom:.4rem;border-bottom:1px solid var(--r)}
-h2:before{counter-increment:s;content:counter(s,decimal-leading-zero) "\a0\a0"}
-footer{margin-top:4rem}
+html{background:var(--b);color:var(--t);font:112.5%/1.6 system-ui,sans-serif}
+body{max-width:31em;margin:auto;padding:2em 1.1em 3em}
+a{text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em 1.5em;margin-bottom:3em}
+header a{text-decoration:none}
+header>a,b{font-weight:600}
+nav,footer,.n{display:flex;gap:1.25em}
+h1{font:2em/1.2 ui-serif,Georgia,serif;margin-bottom:.6em;text-wrap:balance}
+h2{font-size:1.15em;font-weight:600;margin:2.5em 0 .75em}
+p,li{text-wrap:pretty}
+p+p,li+li{margin-top:1em}
+small,dt,.k,footer{color:var(--m);font-size:.85em;font-variant-numeric:tabular-nums}
+footer{margin-top:4em}

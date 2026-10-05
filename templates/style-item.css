@@ -1,7 +1,6 @@
-h1 b{view-transition-name:t}
-.k{margin-bottom:1rem}
-dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.3rem 1.5rem;margin:2rem 0;padding:1rem 0;border-block:1px solid var(--r)}
+h1 b{view-transition-name:t;font-weight:inherit}
+.k{margin-bottom:.75em}
+dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.25em 1.5em;margin:1.5em 0}
 dd{overflow-wrap:anywhere}
-h2+dl{margin-top:0;border-top:0}
-.n{justify-content:space-between;margin-top:3rem}
+.n{justify-content:space-between;margin-top:3em}
 @media print{:root{--t:#000;--m:#444}header,footer,.np{display:none}}
