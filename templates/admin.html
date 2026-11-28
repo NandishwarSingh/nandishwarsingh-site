@@ -1,0 +1,33 @@
+{{define "main"}}{{with .Admin}}
+<p class="k"><a href="/">Home</a> / {{if .LoggedIn}}<a href="/admin/">Admin</a>{{else}}Admin{{end}}</p>
+<h1>{{.Heading}}</h1>
+{{with .Error}}<p><b>{{.}}</b></p>
+{{end}}{{with .Message}}<p>{{.}}</p>
+{{end}}{{if eq .Mode "login"}}<form method="post" action="/admin/login">
+<label for="c">Code</label><input id="c" name="code" type="password" required maxlength="200" autocomplete="current-password" autofocus>
+<button>Log in</button>
+</form>
+{{else if eq .Mode "list"}}<p><a class="btn" href="/admin/new">New post</a></p>
+<form method="post" action="/admin/visibility"><input type="hidden" name="csrf" value="{{.CSRF}}">{{if .Hidden}}<p><b>Writing is hidden.</b> /writing/ shows only the note, and posts aren't public. You can still write and publish.</p>
+<button name="hide" value="0">Show writing</button>{{else}}<p>Writing is visible to everyone.</p>
+<button name="hide" value="1">Hide writing</button>{{end}}</form>
+{{if .Posts}}<ul>
+{{range .Posts}}<li><a href="/admin/edit/{{.Slug}}/">{{.Title}}</a> <small>{{if .Published}}{{.Date}}{{else}}draft, {{.Date}}{{end}}</small>{{if and .Published (not $.Admin.Hidden)}} · <a href="/writing/{{.Slug}}/">view</a>{{end}}</li>
+{{end}}</ul>
+{{else}}<p>No posts yet.</p>
+{{end}}{{if .Trash}}<h2>Deleted</h2>
+<ul>
+{{range .Trash}}<li>{{.Post.Title}} <form method="post" action="/admin/restore"><input type="hidden" name="csrf" value="{{$.Admin.CSRF}}"><input type="hidden" name="name" value="{{.Name}}"><button>Restore</button></form></li>
+{{end}}</ul>
+{{end}}<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button>Log out</button></form>
+{{else if eq .Mode "edit"}}<form method="post" action="/admin/save">
+<input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="old" value="{{.Old}}">
+<label for="t">Title</label><input id="t" name="title" required maxlength="120" value="{{.Post.Title}}">
+<label for="d">Date</label><input id="d" name="date" type="date" required value="{{.Post.Date}}">
+<label for="s">Address <small>(/writing/…/, from the title when empty)</small></label><input id="s" name="slug" maxlength="80" value="{{.Post.Slug}}">
+<label for="e">Description <small>(optional: one line that search results show, instead of your opening words)</small></label><input id="e" name="description" maxlength="200" value="{{.Post.Description}}">
+<label for="b">Post <small>Markdown: ## heading, - list, **bold**, *italic*, [link](https://…)</small></label><textarea id="b" name="body" rows="18" maxlength="20000">{{.Post.Body}}</textarea>
+<button name="action" value="publish">Publish</button> <button name="action" value="draft">Save as draft</button>
+</form>
+{{if .Old}}<form method="post" action="/admin/delete"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="slug" value="{{.Old}}"><button>Delete (can be restored)</button></form>
+{{end}}{{end}}{{end}}{{end}}

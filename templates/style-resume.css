@@ -1,0 +1,8 @@
+h2{font-size:.78em;letter-spacing:.09em;text-transform:uppercase;margin:1.8em 0 .7em;padding-bottom:.25em;border-bottom:1px solid}
+.e{display:flex;justify-content:space-between;align-items:baseline;gap:0 1em}
+small{white-space:nowrap}
+ul,li+li{margin-top:.2em}
+.e,p+p{margin-top:.6em}
+.d{margin-top:.25em}
+.d+.e{margin-top:1.2em}
+small a{color:var(--t)}

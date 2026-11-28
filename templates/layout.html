@@ -11,13 +11,15 @@
 <meta property="og:description" content="{{.Description}}">
 {{end}}<link rel="icon" href="data:,">
 <link rel="compression-dictionary" href="/dictionary">
+{{with .LD}}<script type="application/ld+json">{{.}}</script>
+{{end}}
 <style>{{.CSS}}</style>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <header>
 <a href="/">{{.Site.Name}}</a>
-<nav><a href="/resume/">Resume</a><a href="/contact/">Contact</a></nav>
+<nav><a href="/ask/">Ask</a><a href="/writing/">Writing</a><a href="/linux/">Linux</a><a href="/contact/">Contact</a></nav>
 </header>
 <main>
 {{template "main" .}}

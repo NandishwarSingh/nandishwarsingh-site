@@ -1,142 +1,311 @@
 {
   "name": "Nandishwar Singh",
   "url": "https://nandishwarsingh.com",
-  "headline": "A one-line description of what you do goes here.",
-  "summary": "A short paragraph about you goes here. Two or three sentences on what you build, what you care about and what you are working on right now.",
-  "email": "name@example.com",
+  "headline": "I build AI products and the systems they run on.",
+  "description": "Nandishwar Singh is an AI engineer in Vellore, India, and the founder of MorphScreen, an API that lets language models answer with real UI.",
+  "x": "https://x.com/SocialRadish",
+  "indexnow": "a62150bd3be1d3ac25f65f5bad963c87",
+  "summary": "I'm doing my MCA at VIT Vellore and spent nine months as an AI engineer intern at HireCreatives, working on full-stack AI products for content creators. I also run my own cloud, built a keyboard-first client for Gmail and Calendar, and contribute to open-source projects like Corsair and OpenUI.",
+  "email": "nandubhai222@gmail.com",
   "github": "https://github.com/NandishwarSingh",
   "projects": [
     {
-      "slug": "simple-lang",
-      "name": "simple-lang",
-      "url": "https://github.com/NandishwarSingh/simple-lang",
-      "lang": "C",
-      "summary": "A small systems language that compiles to native code.",
-      "started": "2026-07-22",
-      "updated": "2026-07-24",
-      "about": "A small systems programming language that compiles to native code via an embedded QBE backend. ARC memory with no GC, race-free concurrency, errors as values and an auto-vectorizer.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
+      "slug": "morphscreen",
+      "name": "MorphScreen",
+      "url": "https://github.com/morphscreen/morphscreen",
+      "live": "https://morphscreen.com",
+      "demo": "",
+      "lang": "Rust, TypeScript",
+      "summary": "A paid API and SDK that lets language models answer with real UI.",
+      "started": "2026-10-10",
+      "updated": "2026-11-03",
+      "about": "Your model writes text and your users see real UI: cards, charts, photos, quizzes and forms, drawn while the answer streams. Every line is checked against the components your app allows, and when one breaks a rule, the same model fixes only that line.",
+      "notes": "The answer format is Markdown with JSX-style tags, so half an answer is always a valid start of the whole one. One catalog of 75 components generates the prompt and the validator; the prompt for every component is 2,954 tokens, against 14,041 for OpenUI's chat library.\n\nThe core is Rust: a streaming parser that takes text in chunks and emits UI operations, a validator, a layout planner and an HTML renderer, built for WebAssembly, C and JNI. A 24-hour fuzz run over 91.7 million answers found no failures. The web and React SDK is on npm as @morphscreen/web; the SwiftUI and Compose SDKs share the same core.\n\nThe API, also Rust, takes chat completions and AG-UI streams, repairs broken lines with the same model, and keeps accounts, keys, plans and metering in PostgreSQL, with billing through Dodo Payments.\n\nOn OpenUI's own benchmark, it is ahead on 37 of 64 measures, behind on 4 and even on 23; 66.3% against 31.5% valid answers on a small open model; 0 accessibility violations against 599."
+    },
+    {
+      "slug": "mochitutor",
+      "name": "MochiTutor",
+      "url": "https://github.com/NandishwarSingh/MochiTutor",
+      "live": "https://mochitutor.nandishwarsingh.com",
+      "lang": "TypeScript",
+      "summary": "A cute 3D tutor that teaches maths out loud and stands next to your laptop in AR.",
+      "started": "2026-10-18",
+      "updated": "2026-10-18",
+      "about": "Talk to Mochi in Hindi, Hinglish or English and she teaches on your laptop screen like a chalkboard: steps, graphs, simulations you play by voice, and a webcam check of your notebook. Point your phone at the laptop and she stands on the desk next to it.",
+      "notes": "The laptop holds a Gemini Live session with a token the server mints, so the API key never reaches the browser. Every number on the board comes from a calculator tool, not the model. The phone finds four ArUco markers in the board's corners, works out its own pose from them and renders the VRM avatar with three.js, while the laptop streams her mouth shapes about 30 times a second."
     },
     {
       "slug": "badal",
       "name": "badal",
       "url": "https://github.com/NandishwarSingh/badal",
+      "live": "https://badal.nandishwarsingh.com",
+      "demo": "",
       "lang": "Go",
-      "summary": "A self-hosted personal cloud for sync, notes, files and calendar.",
+      "summary": "A self-hosted personal cloud: sync, notes, files and email-to-calendar.",
       "started": "2026-07-29",
-      "updated": "2026-08-30",
-      "about": "Personal cloud platform: self-hosted sync, notes, files and email-to-calendar across a VPS and a GPU node.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
+      "updated": "2026-10-15",
+      "about": "My personal cloud: file sync, notes, files and email-to-calendar, running across a VPS and a GPU node.",
+      "notes": "It runs on my own server, the same one that serves this site."
     },
     {
-      "slug": "ndb",
-      "name": "nDB",
-      "url": "https://github.com/NandishwarSingh/nDB",
-      "lang": "C",
-      "summary": "A high-performance database written in C.",
-      "started": "2026-01-31",
-      "updated": "2026-01-31",
-      "about": "A high-performance database written in C.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
-    },
-    {
-      "slug": "crispcast",
-      "name": "crispcast",
-      "url": "https://github.com/NandishwarSingh/crispcast",
-      "lang": "JavaScript",
-      "summary": "Real-time super-resolution for any HTML5 video, on WebGPU.",
-      "started": "2026-08-30",
-      "updated": "2026-08-30",
-      "about": "Real-time video super-resolution for any HTML5 video. FSR plus motion-compensated multi-frame super-resolution on WebGPU.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
-    },
-    {
-      "slug": "protocale",
-      "name": "protocale",
-      "url": "https://github.com/NandishwarSingh/protocale",
-      "lang": "JavaScript",
-      "summary": "Watch and seek a video file while it is still uploading.",
-      "started": "2026-08-30",
-      "updated": "2026-08-30",
-      "about": "A demand-driven video transfer protocol: watch and seek a file while it is still uploading.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
+      "slug": "helm",
+      "name": "Helm",
+      "url": "https://github.com/NandishwarSingh/helm",
+      "live": "https://helm.houndcode.com",
+      "demo": "https://www.youtube.com/watch?v=RC5qz3lX104",
+      "lang": "TypeScript",
+      "summary": "A keyboard-first command center for Gmail and Google Calendar.",
+      "started": "2026-06-18",
+      "updated": "2026-06-21",
+      "about": "Search, triage, scheduling and replies a keystroke away, so mail and calendar work takes fewer steps than the default web apps. Built in four days for the Corsair and ChaiCode hackathon.",
+      "notes": "Every Gmail and Calendar action goes through Corsair, which handles OAuth, webhooks and a local Postgres cache. It has J/K navigation, a command palette and undo, and an AI agent that runs in a sandbox and asks for confirmation before it sends or deletes anything."
     },
     {
       "slug": "chitra",
-      "name": "chitra-video-editor",
+      "name": "Chitra",
       "url": "https://github.com/NandishwarSingh/chitra-video-editor",
+      "live": "",
+      "demo": "",
       "lang": "TypeScript",
-      "summary": "A browser-native AI video editor.",
+      "summary": "A video editor that runs in the browser, with AI editing by chat.",
       "started": "2026-05-10",
       "updated": "2026-05-18",
-      "about": "Browser-native AI video editor with chat editing, auto-subtitles and SAM2 rotoscoping.",
-      "notes": "Notes about this project go here: why you built it, what was hard and what you learned."
+      "about": "A multi-track video editor that runs entirely in the browser: WebGPU preview, FFmpeg.wasm export, and a chat panel that edits the timeline for you. Clips never leave the machine.",
+      "notes": "The whole project round-trips through a small edit language, so AI edits, undo and saving are one mechanism. A local Rust (axum) backend runs whisper.cpp for word-timed transcripts and subtitles, madmom for beats, and EfficientTAM for click-to-track rotoscoping."
     }
   ],
-  "research": [
-    {
-      "slug": "area-one",
-      "title": "Research area one",
-      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
-    },
-    {
-      "slug": "area-two",
-      "title": "Research area two",
-      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
-    },
-    {
-      "slug": "area-three",
-      "title": "Research area three",
-      "about": "A few sentences on this research area: the question you are working on, why it matters and where you are with it."
-    }
-  ],
+  "research": [],
   "work": [
     {
-      "slug": "company-one",
-      "role": "Role title",
-      "org": "Company one",
-      "years": "2025 - now",
-      "about": "A few sentences on what you did there and what came out of it."
-    },
-    {
-      "slug": "company-two",
-      "role": "Role title",
-      "org": "Company two",
-      "years": "2024 - 2025",
-      "about": "A few sentences on what you did there and what came out of it."
+      "slug": "hirecreative",
+      "role": "AI Engineer Intern",
+      "org": "HireCreatives",
+      "years": "9 months",
+      "about": "Built production features for Dusky AI, an AI canvas for researching top channels and rescripting viral outliers. Worked across the front end, backend APIs and LLM workflows: content imports, structured context and templates. Helped take the product from early build to production use, handling production debugging and reliability fixes."
     }
   ],
-  "interests": [
-    {
-      "name": "Interest one",
-      "note": "One or two sentences on why this interests you."
-    },
-    {
-      "name": "Interest two",
-      "note": "One or two sentences on why this interests you."
-    },
-    {
-      "name": "Interest three",
-      "note": "One or two sentences on why this interests you."
-    },
-    {
-      "name": "Interest four",
-      "note": "One or two sentences on why this interests you."
-    }
-  ],
+  "interests": [],
   "education": [
     {
-      "what": "Degree name",
-      "where": "University name",
-      "years": "2023 - 2026"
+      "what": "MCA",
+      "where": "VIT Vellore",
+      "years": "2026 - 2028"
     }
   ],
-  "posts": [
+  "posts": [],
+  "opensource": [
     {
-      "slug": "first-post",
-      "title": "First post title",
-      "date": "2026-10-05",
-      "description": "A one-line summary of the first post."
+      "repo": "corsairdev/corsair",
+      "stars": "13.6k",
+      "url": "https://github.com/corsairdev/corsair/pulls?q=is%3Apr+is%3Amerged+author%3ANandishwarSingh",
+      "what": "Fixed Gmail sync from webhook pushes and added a Datadog integration plugin."
+    },
+    {
+      "repo": "thesysdev/openui",
+      "stars": "10.7k",
+      "url": "https://github.com/thesysdev/openui/pulls?q=is%3Apr+is%3Amerged+author%3ANandishwarSingh",
+      "what": "Added a LangGraph multi-agent chat example."
+    },
+    {
+      "repo": "linebender/parley",
+      "stars": "753",
+      "url": "https://github.com/linebender/parley/pulls?q=is%3Apr+is%3Amerged+author%3ANandishwarSingh",
+      "what": "Implemented the Debug trait for PlainEditor and the types it depends on."
     }
-  ]
+  ],
+  "resume": {
+    "title": "AI Engineer | Founder, MorphScreen | Vellore, India",
+    "location": "",
+    "linkedin": "https://www.linkedin.com/in/nandishwar-singh-00b7602b0",
+    "summary": "AI engineer and founder of MorphScreen, a paid API and SDK that lets language models answer with real UI, built on a streaming Rust core. Nine months as an AI Engineer Intern at HireCreatives (now Dusky AI), shipping production features for an AI workspace for creators. Works in Rust, TypeScript, Go and Python with React, Next.js, PostgreSQL, RAG and LLM agents; merged PRs in Corsair (13.6k stars) and OpenUI (10.7k).",
+    "skills": [
+      {
+        "k": "Languages",
+        "v": "Rust, TypeScript, JavaScript, Go, Python, SQL, C"
+      },
+      {
+        "k": "AI and LLMs",
+        "v": "LLM agents, generative UI, streaming validation, tool calling, MCP, RAG, embeddings, hybrid search, reranking, Vercel AI SDK, OpenAI"
+      },
+      {
+        "k": "Backend",
+        "v": "Node.js, tRPC, REST APIs, WebSockets, Server-Sent Events, OAuth 2.0, WebAuthn, webhooks, Zod, Drizzle ORM"
+      },
+      {
+        "k": "Frontend",
+        "v": "React, Next.js, SvelteKit, TanStack Query, Progressive Web Apps, WebAssembly"
+      },
+      {
+        "k": "Data",
+        "v": "PostgreSQL, pgvector, full-text search, Redis, SQLite, S3 object storage"
+      },
+      {
+        "k": "DevOps",
+        "v": "Linux, Docker, Podman, Caddy, Nginx, systemd, Tailscale, Git, GitHub, Vitest"
+      }
+    ],
+    "experience": [
+      {
+        "role": "Founder and Engineer",
+        "org": "MorphScreen",
+        "url": "https://morphscreen.com",
+        "where": "Remote, India",
+        "when": "Oct 2026 – Present",
+        "stack": "Rust, WebAssembly, TypeScript, React, PostgreSQL, OpenRouter, AG-UI",
+        "points": [
+          "Built and launched MorphScreen, a paid API and SDK that lets language models answer with real UI (cards, charts, forms, quizzes, photos), checked against the components an app allows as it streams.",
+          "Designed its answer format, Markdown with JSX-style tags where half an answer is always a valid start of the whole, and a 2,954-token prompt for all 75 components (OpenUI's chat library: 14,041).",
+          "Wrote the core in Rust: streaming parser, validator, layout planner and HTML renderer, built for WebAssembly, C and JNI; a 24-hour fuzz run over 91.7M generated answers found 0 failures.",
+          "Built the API in Rust: chat completions and AG-UI endpoints, model repair of the lines that break a rule, and accounts, keys, plans and metering on PostgreSQL, with billing through Dodo Payments.",
+          "Shipped the web and React SDK on npm (@morphscreen/web); SwiftUI and Compose SDKs share the same core.",
+          "On OpenUI's own published benchmark (46 briefs): ahead on 37 of 64 measures, behind on 4; 66.3% vs 31.5% valid on a small open model; 0 accessibility violations vs 599."
+        ],
+        "page": "/projects/morphscreen/",
+        "blurb": "Paid API and SDK that lets language models answer with real UI, checked as it streams; I built its Rust core, API and web SDK."
+      },
+      {
+        "role": "AI Engineer Intern",
+        "org": "HireCreatives (now Dusky AI)",
+        "where": "Mohali, India",
+        "when": "2025 – 2026",
+        "points": [
+          "Built production features for Dusky AI, an AI canvas for researching top channels and rescripting viral outliers.",
+          "Worked across the front end, backend APIs and LLM workflows: content imports, structured context and templates.",
+          "Helped take the product from early build to production use, handling production debugging and reliability fixes."
+        ],
+        "page": "/work/hirecreative/",
+        "blurb": "Built production features for Dusky AI, an AI canvas for researching top channels and rescripting viral outliers."
+      }
+    ],
+    "projects": [
+      {
+        "name": "MochiTutor",
+        "what": "3D voice tutor with a maths board and AR",
+        "stack": "TypeScript, React, three.js, Gemini Live API, Bun, Web Workers",
+        "when": "Oct 2026",
+        "links": [
+          {
+            "text": "mochitutor.nandishwarsingh.com",
+            "href": "https://mochitutor.nandishwarsingh.com"
+          },
+          {
+            "text": "github.com/NandishwarSingh/MochiTutor",
+            "href": "https://github.com/NandishwarSingh/MochiTutor"
+          }
+        ],
+        "points": [
+          "Built a realtime voice tutor on the Gemini Live API in Hindi, Hinglish and English, with server-minted tokens.",
+          "Let the model drive a chalkboard through tools: KaTeX steps, coin and Monty Hall simulations, an exact calculator.",
+          "Rendered a VRoid avatar in three.js with audio lip sync; phone AR from ArUco markers and a homography pose solve.",
+          "Added a webcam notebook check that boxes the wrong step; cut median reply time from 2.95 s to 2.09 s; 77 tests."
+        ],
+        "page": "/projects/mochitutor/",
+        "blurb": "Cute 3D tutor that teaches maths out loud in Hindi, Hinglish or English, uses your laptop screen as the board and stands next to it in phone AR.",
+        "live": "https://mochitutor.nandishwarsingh.com"
+      },
+      {
+        "name": "Chitra",
+        "what": "Browser-based AI video editor",
+        "stack": "TypeScript, React, WebGPU, FFmpeg.wasm, Rust, axum, whisper.cpp",
+        "when": "May 2026",
+        "links": [
+          {
+            "text": "github.com/NandishwarSingh/chitra-video-editor",
+            "href": "https://github.com/NandishwarSingh/chitra-video-editor"
+          }
+        ],
+        "points": [
+          "Browser editor with a WebGPU preview, an FFmpeg.wasm export that matches it, and chat edits in a small edit language.",
+          "Local Rust (axum) services for whisper.cpp transcripts with word timings, subtitles, beat detection and rotoscoping."
+        ],
+        "page": "/projects/chitra/",
+        "blurb": "AI video editor that runs in the browser, with a WebGPU preview, an FFmpeg.wasm export that matches it, and editing by chat."
+      },
+      {
+        "name": "badal",
+        "what": "Self-hosted personal cloud",
+        "stack": "Go, PostgreSQL, pgvector, SvelteKit, S3, Podman, Caddy",
+        "when": "Jul – Aug 2026",
+        "links": [
+          {
+            "text": "badal.nandishwarsingh.com",
+            "href": "https://badal.nandishwarsingh.com"
+          },
+          {
+            "text": "github.com/NandishwarSingh/badal",
+            "href": "https://github.com/NandishwarSingh/badal"
+          }
+        ],
+        "points": [
+          "Go backend (12.8k lines) and offline-first SvelteKit PWA for notes, files, mail and calendar, in production on my VPS.",
+          "Sync built on a change log, offline outbox and conflict diffs; files deduplicated with FastCDC chunking and BLAKE3.",
+          "RAG chat with citations: PostgreSQL full-text plus pgvector fused with RRF, reranking, evaluated by recall@k and MRR.",
+          "Email-to-calendar extraction over IMAP; OCR and Whisper speech-to-text jobs on a leased worker queue; passkey login."
+        ],
+        "page": "/projects/badal/",
+        "blurb": "Self-hosted cloud for notes, files, mail and calendar: a Go backend and an offline-first SvelteKit PWA, running on my VPS.",
+        "live": "https://badal.nandishwarsingh.com"
+      }
+    ],
+    "hackathons": [
+      {
+        "result": "2nd place",
+        "event": "Corsair × ChaiCode hackathon",
+        "project": "Helm",
+        "page": "/projects/helm/",
+        "when": "Jun 2026",
+        "link": "https://x.com/i/trending/2063684482352452001"
+      },
+      {
+        "result": "Finalist",
+        "event": "DotSlash 24-hour hackathon, Plaksha University",
+        "project": "",
+        "page": "",
+        "when": "Nov 2024",
+        "link": "https://unstop.com/hackathons/dotslash-hackathon-fitoor-x-prayas-plaksha-university-punjab-1187460"
+      }
+    ],
+    "opensource": [
+      {
+        "repo": "corsairdev/corsair",
+        "what": "TypeScript integrations SDK",
+        "stars": "13.6k stars",
+        "points": [
+          "Merged #450, fixing Gmail webhook pushes that skipped new mail (9 regression tests), and #457, a Datadog plugin."
+        ]
+      },
+      {
+        "repo": "thesysdev/openui",
+        "what": "Open standard for generative UI",
+        "stars": "10.7k stars",
+        "points": [
+          "Merged #644, a LangGraph multi-agent chat example."
+        ]
+      },
+      {
+        "repo": "linebender/parley",
+        "what": "Rust rich text layout library",
+        "stars": "753 stars",
+        "points": [
+          "Merged #615, implementing the Debug trait for PlainEditor and its dependent types."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Master of Computer Applications (MCA)",
+        "school": "Vellore Institute of Technology (VIT)",
+        "where": "",
+        "when": "2026 – 2028",
+        "note": ""
+      },
+      {
+        "degree": "Bachelor of Computer Applications (BCA) in AI and Machine Learning",
+        "school": "Shoolini University",
+        "where": "",
+        "when": "2023 – 2026",
+        "note": "CGPA 8.9/10"
+      }
+    ]
+  }
 }

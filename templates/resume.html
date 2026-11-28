@@ -1,19 +1,20 @@
 {{define "main"}}
 <h1>{{.Site.Name}}</h1>
-<p>{{.Site.Headline}}</p>
-<p><small>{{.Site.Email}} · {{bare .Site.URL}} · {{bare .Site.GitHub}}</small></p>
-<p class="np"><small>Print this page to save it as a PDF.</small></p>
-<h2>Work</h2>
-<dl>
-{{range .Site.Work}}<dt>{{.Years}}</dt><dd>{{.Role}}, {{.Org}}. {{.About}}</dd>
-{{end}}</dl>
-<h2>Projects</h2>
-{{range .Site.Projects}}<p><a href="{{.URL}}">{{.Name}}</a> <small>{{.Lang}}</small><br>{{.About}}</p>
-{{end}}<h2>Research</h2>
-{{range .Site.Research}}<p>{{.Title}}</p>
-{{end}}
-<h2>Education</h2>
-<dl>
-{{range .Site.Education}}<dt>{{.Years}}</dt><dd>{{.What}}, {{.Where}}</dd>
-{{end}}</dl>
-{{end}}
+<p>{{.Site.Resume.Title}}</p>
+<p><a class="btn" href="/resume.pdf" download="Nandishwar-Singh-Resume.pdf">Download PDF</a></p>
+{{with .Site.Resume}}<h2>Experience</h2>
+{{range .Experience}}<p class="e"><span><b>{{.Role}}</b>, {{if .Page}}<a href="{{.Page}}">{{.Org}}</a>{{else}}{{.Org}}{{end}}</span><small>{{.When}}</small></p>
+{{if .Blurb}}<p class="d">{{text .Blurb}}</p>{{else}}<ul>{{range .Points}}<li>{{text .}}</li>{{end}}</ul>{{end}}
+{{end}}<h2>Projects</h2>
+{{range .Projects}}<p class="e">{{if .Page}}<a href="{{.Page}}">{{.Name}}</a>{{else}}<b>{{.Name}}</b>{{end}}<small>{{with .Live}}<a href="{{.}}">Live site</a> · {{end}}{{.When}}</small></p>
+<p class="d">{{text .Blurb}}</p>
+{{end}}{{with .Hackathons}}<h2>Hackathons</h2>
+{{range .}}<p class="e"><span><a href="{{.Link}}">{{.Result}}</a>, {{.Event}}{{if .Page}}, with <a href="{{.Page}}">{{.Project}}</a>{{end}}</span><small>{{.When}}</small></p>
+{{end}}{{end}}<h2>Open source</h2>
+{{range $o := .OpenSource}}<p class="e"><b>{{.Repo}}</b><small>{{.Stars}}</small></p>
+<p class="d">{{range $i, $p := .Points}}{{if $i}} {{end}}{{prs $o.Repo $p}}{{end}}</p>
+{{end}}<h2>Skills</h2>
+{{range .Skills}}<p><b>{{.K}}:</b> {{.V}}</p>
+{{end}}<h2>Education</h2>
+{{range .Education}}<p class="e"><span><b>{{.School}}</b>, {{.Degree}}{{with .Note}}, {{.}}{{end}}</span><small>{{.When}}</small></p>
+{{end}}{{end}}{{end}}

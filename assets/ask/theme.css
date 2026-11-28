@@ -1,0 +1,68 @@
+/* MorphScreen's answers in this site's look: grayscale, the system font,
+   sharp corners. Loaded after morphscreen-0.1.1.css, so these win. */
+:root {
+  --ms-font: system-ui, sans-serif;
+  --ms-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ms-r: 0; --ms-r-ctl: 0; --ms-r-sm: 0;
+  --ms-t-body: 17px; --ms-lh-body: 27px;
+  --ms-t-callout: 16px; --ms-lh-callout: 25px;
+  --ms-t-footnote: 15px; --ms-lh-footnote: 23px;
+  --ms-t-caption: 14px; --ms-lh-caption: 20px;
+  --ms-t-headline: 17px; --ms-lh-headline: 25px;
+  --ms-t-title3: 19px; --ms-lh-title3: 26px;
+  --ms-t-title2: 22px; --ms-lh-title2: 29px;
+  --ms-t-mono: 15px; --ms-lh-mono: 23px;
+  --ms-page: #fff;
+  --ms-surface: #fff;
+  --ms-tile: #f3f3f3;
+  --ms-ink: #111;
+  --ms-ink-2: #4a4a4a;
+  --ms-ink-3: #595959;
+  --ms-line: #e3e3e3;
+  --ms-line-2: #cfcfcf;
+  --ms-focus: #111;
+  --ms-accent: #111;
+  --ms-accent-ink: #fff;
+  --ms-accent-bg: #ececec;
+  --ms-primary: #111;
+  --ms-primary-ink: #fff;
+  --ms-good: #111; --ms-good-bg: #ececec;
+  --ms-warn: #111; --ms-warn-bg: #ececec;
+  --ms-bad: #111; --ms-bad-bg: #ececec;
+  --ms-info: #4a4a4a; --ms-info-bg: #f3f3f3;
+  --ms-star: #111;
+  --ms-c1: #141414; --ms-c2: #6b6b6b; --ms-c3: #a3a3a3; --ms-c4: #c9c9c9;
+  --ms-c5: #3f3f3f; --ms-c6: #8a8a8a; --ms-c7: #555; --ms-c8: #b4b4b4;
+  --ms-heat-max: 50%;
+  --ms-shadow-1: none;
+  --ms-shadow-2: none;
+  --ms-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ms-page: #121212;
+    --ms-surface: #121212;
+    --ms-tile: #1d1d1d;
+    --ms-ink: #e8e8e8;
+    --ms-ink-2: #c2c2c2;
+    --ms-ink-3: #a8a8a8;
+    --ms-line: #2b2b2b;
+    --ms-line-2: #3b3b3b;
+    --ms-focus: #e8e8e8;
+    --ms-accent: #e8e8e8;
+    --ms-accent-ink: #121212;
+    --ms-accent-bg: #262626;
+    --ms-primary: #e8e8e8;
+    --ms-primary-ink: #121212;
+    --ms-good: #e8e8e8; --ms-good-bg: #262626;
+    --ms-warn: #e8e8e8; --ms-warn-bg: #262626;
+    --ms-bad: #e8e8e8; --ms-bad-bg: #262626;
+    --ms-info: #c2c2c2; --ms-info-bg: #1d1d1d;
+    --ms-star: #e8e8e8;
+    --ms-c1: #ececec; --ms-c2: #9a9a9a; --ms-c3: #6e6e6e; --ms-c4: #c4c4c4;
+    --ms-c5: #b0b0b0; --ms-c6: #828282; --ms-c7: #d8d8d8; --ms-c8: #5a5a5a;
+    --ms-heat-max: 55%;
+    --ms-scheme: dark;
+  }
+}

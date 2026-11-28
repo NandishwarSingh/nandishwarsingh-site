@@ -1,0 +1,5 @@
+i{font-style:italic}
+blockquote{padding-left:1.25em;color:var(--m)}
+ul,ol,blockquote,code,h3{margin-top:1em}
+ul+p,ol+p,blockquote+p,code+p{margin-top:1em}
+h3{font-weight:600}

@@ -1,7 +1,7 @@
 {{define "main"}}
 <p class="k"><a href="/">Home</a> / Colophon</p>
 <h1><b>How this site works</b></h1>
-<p>Plain HTML, with no JavaScript, no cookies and nothing loaded from anywhere else. Every page is under 5,000 bytes.</p>
+<p>Plain HTML, with no cookies and nothing loaded from anywhere else. Every page is under 5,000 bytes, except the home page, which carries the whole resume and stays under 8,500, and the Linux lessons, which carry their commands, real output and practice and stay under 40,000. The only JavaScript is on <a href="/ask/">Ask</a>, the chat.</p>
 <h2>Pages in about {{num .Stats.AverageDiff}} bytes</h2>
 <p>When you open a page in Chrome or Edge, the browser also fetches a {{num .Stats.DictionaryBytes}}-byte compression dictionary in the background. Every page after that is sent as a diff against it, so the page itself takes {{num .Stats.SmallestDiff}} to {{num .Stats.LargestDiff}} bytes, {{num .Stats.AverageDiff}} on average. Other browsers get Brotli, about {{num .Stats.AverageBrotli}} bytes a page.</p>
 <h2>Proof of work</h2>
@@ -10,6 +10,10 @@
 <h2>Post-quantum TLS</h2>
 <p>Connections use TLS 1.3 with the X25519MLKEM768 key exchange, a hybrid built to hold up against quantum computers.</p>
 <p><code>openssl s_client -groups X25519MLKEM768 \<br>  -connect {{bare .Site.URL}}:443</code></p>
+<h2>Writing</h2>
+<p>The <a href="/writing/">writing pages</a> come from a second small Go service: a private editor rebuilds them whenever a post is published, so they are mined to five zeros instead of seven. Everything else above still applies to them.</p>
+<h2>Ask</h2>
+<p>The <a href="/ask/">chat</a> loads <a href="https://morphscreen.com">MorphScreen</a>'s web SDK from this server, about 270 KB compressed and cached after the first visit, which draws each answer as it streams. A third small Go service answers from what this site says, through MorphScreen and DeepSeek's model. It stores nothing anyone types and gives 100 answers a day.</p>
 <h2>Built and served</h2>
 <p>A small Go program builds every page, mines its proof of work and checks that every compressed copy decodes back to the exact same bytes. Caddy serves it from a server in Mumbai.</p>
 {{end}}

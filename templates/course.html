@@ -1,0 +1,8 @@
+{{define "main"}}
+<p class="k"><a href="/">Home</a> / Learn Linux</p>
+<h1><b>Learn Linux</b></h1>
+<p>{{.Course.Lead}}</p>
+{{range .Course.Modules}}<h2>{{.Title}}</h2>
+<ol start="{{.Start}}">{{range .Lessons}}<li>{{if .Href}}<a href="{{.Href}}">{{.Title}} &rarr;</a>{{else}}<span class="s">{{.Title}} (coming soon)</span>{{end}}<small>{{.Summary}}</small></li>{{end}}</ol>
+{{with .Project}}<p>{{.Label}}: {{if .Href}}<a href="{{.Href}}">{{.Title}} &rarr;</a>{{else}}<span class="s">{{.Title}} (coming soon)</span>{{end}}<small>{{.Summary}}</small></p>
+{{end}}{{end}}{{end}}

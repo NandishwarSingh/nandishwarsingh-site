@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{.Name}} Resume</title>
+<meta name="author" content="{{.Name}}">
+<style>
+@page{size:A4;margin:13mm 14mm 12mm}
+:root{--ink:#12415a;--muted:#59646d;--rule:#c5d0d6}
+html{font:9.7pt/1.4 Charter,"Iowan Old Style",Georgia,serif;color:#15191c;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+h1,h2,.r,.t,.d,.m,.u,.x,.k b{font-family:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif}
+header{padding-bottom:7pt;border-bottom:1.1pt solid var(--ink)}
+h1{font-size:24pt;font-weight:600;line-height:1.05;margin:0;color:var(--ink)}
+.r{font-size:10.6pt;margin:3pt 0 0;color:#2b3238}
+.c{font-size:8.7pt;margin:3.5pt 0 0;color:#2b3238}
+.c a{white-space:nowrap}
+h2{font-size:10.6pt;font-weight:600;color:var(--ink);margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:.5pt solid var(--rule);break-after:avoid}
+.s{margin:0}
+.e{margin-top:7pt;break-inside:avoid}
+h2+.e{margin-top:0}
+.l{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+.t{font-size:10.1pt;font-weight:600}
+.w{font-style:italic}
+.d{font-size:8.9pt;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.u{font-size:8.9pt;color:var(--ink);margin:.5pt 0 0}
+.m{font-size:8.9pt;color:var(--muted);margin:.5pt 0 0}
+.x{font-size:8.9pt;color:var(--ink)}
+ul{margin:2.5pt 0 0;padding-left:12pt}
+li{margin-top:1.7pt;padding-left:1pt;text-wrap:pretty}
+.s,.k{text-wrap:pretty}
+li::marker{color:var(--ink)}
+.k{margin:0}
+.k+.k{margin-top:2.2pt}
+.k b{font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1>{{.Name}}</h1>
+<p class="r">{{.Resume.Title}}</p>
+<p class="c">{{with .Resume.Location}}{{.}} | {{end}}<a href="mailto:{{.Email}}">{{.Email}}</a> | <a href="{{.URL}}">{{bare .URL}}</a> | <a href="{{.GitHub}}">{{bare .GitHub}}</a>{{with .Resume.LinkedIn}} | <a href="{{.}}">{{bare . | linkedin}}</a>{{end}}</p>
+</header>
+
+<h2>Summary</h2>
+<p class="s">{{.Resume.Summary}}</p>
+
+<h2>Experience</h2>
+{{range .Resume.Experience}}<div class="e">
+<div class="l"><span class="t">{{.Role}}</span><span class="d">{{.When}}</span></div>
+<div class="l"><span><span class="w">{{.Org}}</span>{{with .URL}} | <a class="x" href="{{.}}">{{bare .}}</a>{{end}}</span><span class="d">{{.Where}}</span></div>
+{{with .Stack}}<p class="m">{{.}}</p>
+{{end}}<ul>{{range .Points}}<li>{{.}}</li>{{end}}</ul>
+</div>
+{{end}}
+<h2>Projects</h2>
+{{range .Resume.Projects}}<div class="e">
+<div class="l"><span><span class="t">{{.Name}}</span> | <span class="w">{{.What}}</span></span><span class="d">{{.When}}</span></div>
+<p class="u">{{range $i, $l := .Links}}{{if $i}} | {{end}}<a href="{{$l.Href}}">{{$l.Text}}</a>{{else}}Private repository{{end}}</p>
+<p class="m">{{.Stack}}</p>
+<ul>{{range .Points}}<li>{{.}}</li>{{end}}</ul>
+</div>
+{{end}}
+<h2>Open Source Contributions</h2>
+{{range $o := .Resume.OpenSource}}<div class="e">
+<div class="l"><span><span class="t"><a href="https://github.com/{{.Repo}}">{{.Repo}}</a></span> | <span class="w">{{.What}}</span></span><span class="d">{{.Stars}}</span></div>
+<ul>{{range .Points}}<li>{{prs $o.Repo .}}</li>{{end}}</ul>
+</div>
+{{end}}{{with .Resume.Hackathons}}
+<h2>Hackathons</h2>
+{{range .}}<div class="e">
+<div class="l"><span><span class="t">{{.Result}}</span> | {{.Event}}{{with .Project}}, with {{.}}{{end}}</span><span class="d">{{.When}}</span></div>
+</div>
+{{end}}{{end}}
+<h2>Technical Skills</h2>
+{{range .Resume.Skills}}<p class="k"><b>{{.K}}:</b> {{.V}}</p>
+{{end}}
+<h2>Education</h2>
+{{range .Resume.Education}}<div class="e">
+<div class="l"><span class="t">{{.School}}{{with .Where}}, {{.}}{{end}}</span><span class="d">{{.When}}</span></div>
+<p class="s">{{.Degree}}{{with .Note}} | {{.}}{{end}}</p>
+</div>
+{{end}}</body>
+</html>

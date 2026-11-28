@@ -4,4 +4,5 @@ dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.25em 1.
 dd{overflow-wrap:anywhere}
 code{display:block;overflow-x:auto;white-space:pre;font:.85em/1.8 ui-monospace,monospace}
 .n{justify-content:space-between;margin-top:3em}
-@media print{:root{--t:#000;--m:#444}header,footer,.np{display:none}}
+@page{size:A4;margin:14mm}
+@media print{:root{--t:#000;--m:#444}header,footer,.np{display:none}html{font-size:10.5pt}body{max-width:none;padding:0}h2{margin:1.4em 0 .5em}}

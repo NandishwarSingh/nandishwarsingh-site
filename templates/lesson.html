@@ -1,0 +1,12 @@
+{{define "main"}}
+<p class="k"><a href="/">Home</a> / <a href="/linux/">Learn Linux</a> / {{.Lesson.Label}}</p>
+<h1><b>{{.Lesson.Title}}</b></h1>
+<p>{{.Lesson.Summary}}</p>
+<dl>
+{{range .Lesson.Facts}}<dt>{{.K}}</dt><dd>{{if .Href}}<a href="{{.Href}}">{{.V}}</a>{{else}}{{.V}}{{end}}</dd>
+{{end}}</dl>
+{{with .Lesson.Contents}}<h2>On this page</h2>
+<ol class="c">{{range .}}<li><a href="{{.Href}}">{{.Title}}</a></li>{{end}}</ol>
+{{end}}{{.Lesson.Body}}
+<p class="n">{{with .Lesson.Prev}}<a href="{{.Href}}" rel="prev">&larr; {{.Title}}</a>{{else}}<span></span>{{end}}{{with .Lesson.Next}}<a href="{{.Href}}" rel="next">{{.Title}} &rarr;</a>{{end}}</p>
+{{end}}

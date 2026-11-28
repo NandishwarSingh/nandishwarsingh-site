@@ -1,78 +1,370 @@
 {
   "/": {
-    "page": "ac00a86acfd7749fae367f362cbe656efe75fdc67cc0eb4e404226b67bf44414",
-    "nonce": "2ybfsw"
+    "page": "ad19dabec90d839652581d7cb4afd6e2b9bf8101d666bf7339b0f8d610220f29",
+    "nonce": "3bvpl2"
   },
   "/404.html": {
-    "page": "476780e18bd44eab49772d845a7045f49c0c0a1559473d39b7881f3762547026",
-    "nonce": "2xrjy2"
+    "page": "bc2777d673f024b88a58b51b4526f14c517d9e3df266af7b6a16ac2feeb75874",
+    "nonce": "mi1oed"
+  },
+  "/ask/": {
+    "page": "83025f7002ca13ceaf2dc40f04579a4cfa7c58c2e5ca7c27813eee0639efc96c",
+    "nonce": "2y1lj1"
+  },
+  "/colleges/": {
+    "page": "70b43ddbae4b7a3f4bd88602e299163d223edcaf1a0a4e4a3e170f836bf06195",
+    "nonce": "6atywq"
+  },
+  "/colleges/bit-mesra/": {
+    "page": "bcd67d79d632dd7e8c02217434c6df88ca924977c42cf8bd85a754d3a20c371c",
+    "nonce": "7zkhac"
+  },
+  "/colleges/bits-goa/": {
+    "page": "9e8a3c33f1bcbf508752d88becb897312e46ceb6167b19937a6f992d9c8fbfdf",
+    "nonce": "6h96h9"
+  },
+  "/colleges/bits-hyderabad/": {
+    "page": "12ce8df693c98d35ee8be3f0dcc6f3b8908efb4a6744515e49d68777084ed778",
+    "nonce": "3y1zh9"
+  },
+  "/colleges/bits-pilani/": {
+    "page": "8ea9a33a9ddf98f25329c84a54f03183cc9709fe1212d4c9aac9ae9d81e424d3",
+    "nonce": "4z2guv"
+  },
+  "/colleges/bmsce/": {
+    "page": "8a350610ca3082588da35725f8c14501d7fcc6df390cfd13086a969b81fd078d",
+    "nonce": "9xibk5"
+  },
+  "/colleges/bmsit/": {
+    "page": "88177ee354fe5f1948cd29fefabb71892d0e75b8d869ca69bf5d485a341ab09c",
+    "nonce": "3orgzh"
+  },
+  "/colleges/chandigarh-university/": {
+    "page": "52d00a969043310256371069fd69d2366b5bb0e190ac3778c6d2a1bfbd4ebc89",
+    "nonce": "da1xx9"
+  },
+  "/colleges/dau/": {
+    "page": "09300afb5a9f94fede829e2cc6058e26453f7ad5e014050cb7651adbc8f00c06",
+    "nonce": "1la3r0"
+  },
+  "/colleges/djsce/": {
+    "page": "7dbfe2b8e92bda904f16bc4b86be54699ef635bb1ced2f5b03138dfc1fece792",
+    "nonce": "568egv"
+  },
+  "/colleges/dsce/": {
+    "page": "0d519e5adf9cafac2ef4bdbd8b385a264ab06ffe7fcade3e1dfafa6cf48d7aaa",
+    "nonce": "3u4vj9"
+  },
+  "/colleges/galgotias/": {
+    "page": "c3b69c25f3d219d13d6223759ea52c56b494344298e2366c9d72509da150bc12",
+    "nonce": "3igz3l"
+  },
+  "/colleges/graphic-era/": {
+    "page": "75ac7288f553b03d752404aa1a16cd972fad512e1aa7dc829feaf9fda0d4de46",
+    "nonce": "6xjhku"
+  },
+  "/colleges/jiit-noida/": {
+    "page": "6769535f080ccfb0faa5f35c9fe1edbd50ccc3413de4436bc6b3661d910ce831",
+    "nonce": "fhvlhg"
+  },
+  "/colleges/kiit/": {
+    "page": "c287f5c711573d331c041a72de72a4d09e22a23b4a7401542442fae9fc90c6a0",
+    "nonce": "1l6zsh"
+  },
+  "/colleges/lnmiit/": {
+    "page": "17f7ab599db22731ffb2b30b93dce4c65253254ddbc4bf0875133505fdd6f09b",
+    "nonce": "3mnfb2"
+  },
+  "/colleges/lpu/": {
+    "page": "d8f32f17326e273d5798175629f7de98b3873c521cf7630a8d1802ea047fa1aa",
+    "nonce": "hz9o0"
+  },
+  "/colleges/mahe-bengaluru/": {
+    "page": "27fff882dbb8944d0b9c62938c8d8321f2ce48984850273f537ae916f0683cb7",
+    "nonce": "40xgn1"
+  },
+  "/colleges/manipal/": {
+    "page": "c4a9616d486fdf8c430aef920b5d9b381b110da307d9f8ae7a597394d7b5690b",
+    "nonce": "29ws1p"
+  },
+  "/colleges/method/": {
+    "page": "a4375bbc857f0622846cfc3fb7338594b6c88d1e65eb2cbab41cd881ed7d68fe",
+    "nonce": "1no0n5"
+  },
+  "/colleges/mit-wpu/": {
+    "page": "691cd892579510e2ea5c2f8314ee87354afc7bb112e0e35192579406be10e3b9",
+    "nonce": "6eraz7"
+  },
+  "/colleges/msrit/": {
+    "page": "6950136ba3c1714c27dc3090dcf168c180382664dc3cd3c30cdaa8f706e9a57b",
+    "nonce": "1ev55c"
+  },
+  "/colleges/muj/": {
+    "page": "a5973f1727416acea7b4094aa025ef0a7ac331a9d1ceece294e823ab32675154",
+    "nonce": "9vadi3"
+  },
+  "/colleges/nirma/": {
+    "page": "76a4cf03d70da497b1c2b80906bb109d599a8e1af1bea09ad1c5a8c6b68d8692",
+    "nonce": "1ehc9c"
+  },
+  "/colleges/nmims-mumbai/": {
+    "page": "6d466de4bff1f11235785ed11bd9c8a477a13c133c8d764c7fe346fd6e9fa7a7",
+    "nonce": "639zzb"
+  },
+  "/colleges/page/2/": {
+    "page": "3fe44f9a5c0ea50095639f0527a53cad9ea285820437fcd893bb40a32b85cda3",
+    "nonce": "o0fw3"
+  },
+  "/colleges/page/3/": {
+    "page": "b833f9197c2e6f1808626cd2cb8465fb9ada530f909624666c80ee64c7df1dc5",
+    "nonce": "49gnm1"
+  },
+  "/colleges/parul/": {
+    "page": "3fb7b25b8faea2ffb79290dfaa6f167a78957a85f45b44245cd1f8986f10715a",
+    "nonce": "fs860e"
+  },
+  "/colleges/pdeu/": {
+    "page": "189e51388f5f10fdb9c0ba04f041c6cfd8a240410ceb8673c1f66eb869fd735a",
+    "nonce": "1r6532"
+  },
+  "/colleges/rvce/": {
+    "page": "67b58dd3b4671dc8a5b7ce852d660165157c4c9a28686a92b032c62c73fd3c34",
+    "nonce": "3i83l8"
+  },
+  "/colleges/shoolini/": {
+    "page": "1415654bac0a13be704f41c7b92802a5f7d6dc2c5508818d0d88ae3bd8a05145",
+    "nonce": "19vqco"
+  },
+  "/colleges/snu-chennai/": {
+    "page": "f050be1356991359d26a942c7176b4e0c7b20171b86964a82392fcad11f081cb",
+    "nonce": "4mbnuw"
+  },
+  "/colleges/somaiya/": {
+    "page": "719a3dab80520f6d4e4edb4cd2d05ed7c1a6e5bd87741d1f3a32b84dc9188835",
+    "nonce": "7ljyb"
+  },
+  "/colleges/srm-ktr/": {
+    "page": "5eb3a9f1abc4d1497622b245daae15e01039b8c981b400a013f4fa6db7f60822",
+    "nonce": "ltxd38"
+  },
+  "/colleges/ssn/": {
+    "page": "8c016a73680ca1ec190c0034c8cd177f0f03fa0ebb35059eac74072d6f932607",
+    "nonce": "3d1dct"
+  },
+  "/colleges/symbiosis-pune/": {
+    "page": "a10d8a9966bd8f221155aba0ae71aa593cf57057a8a9a4d96b2b8eb15d2c2a20",
+    "nonce": "5dwxlj"
+  },
+  "/colleges/thapar/": {
+    "page": "dc5c9c355a93a8e685e25b5b7f1cd03e1dae4263a8560b6724cbc30cebf581bc",
+    "nonce": "fqs5t7"
+  },
+  "/colleges/upes/": {
+    "page": "a58b97b46357a5d52a9ee7910db202601a68006da7e41b887a16417c6756ee04",
+    "nonce": "53mg7q"
+  },
+  "/colleges/vit-ap/": {
+    "page": "9984372ff3236eac0948207bc8280296cbe7e7d8a8884cc4536b112eea966f86",
+    "nonce": "d20wup"
+  },
+  "/colleges/vit-bhopal/": {
+    "page": "ff38cb825fd092b3a463984514593958cd9a92f1043e75785dc65633d1533fdf",
+    "nonce": "7xopd4"
+  },
+  "/colleges/vit-chennai/": {
+    "page": "8e8d84d89ec3def0fe86acd61cf1b9c5da419656cb537aad592f969a50d04509",
+    "nonce": "lbh8w8"
+  },
+  "/colleges/vit-pune/": {
+    "page": "35010ec35cdfa2c1e45bcf9f6ff07ee5785ea391bf666fb8af783870eed91e9f",
+    "nonce": "oeriqq"
+  },
+  "/colleges/vit-vellore/": {
+    "page": "5fee5b3a436296f4685929367d2ecb0f3a0983ded2a3b647109b5a53b518fdab",
+    "nonce": "2irzk0"
   },
   "/colophon/": {
-    "page": "7a90582879878eac813b1ed7a3edfe1d0ef0f849c353150bee731406c130c2a9",
-    "nonce": "9wujya"
+    "page": "71e63259a761b87317415fa8d8b58f7409766921bd392c3d8db56c6925bbd04e",
+    "nonce": "omo7m"
   },
   "/contact/": {
-    "page": "1a5f53e352a7227c9a9bac4b0b0294e86657431fe2760e93b8129d1938747244",
-    "nonce": "4hljos"
+    "page": "ffa65eb14394ac56cbf1d59eed43fae493834aaa547dd88d58bed5ce5836c741",
+    "nonce": "l9b8"
   },
   "/contact/error/": {
-    "page": "900265c9ee41ac6f6abd8eff5aacc2631d41165623fd287806f666ffa582c904",
-    "nonce": "44x6dc"
+    "page": "1b71e2e51c6c71e70cd1e819f5b4863f3bf56f127a1a27c7341aa135226c002d",
+    "nonce": "4ivle3"
   },
   "/contact/sent/": {
-    "page": "387850db1383967eae16fd94d6434a2e546f31327c7ee7cd9adadef7a63f1f77",
-    "nonce": "5dcaep"
+    "page": "4301f9b2e2ad3c4a5ae763cdfa6728b6228da6e705f65bbd7f65f53a771a056a",
+    "nonce": "l3f4q"
+  },
+  "/linux/": {
+    "page": "43c9ec1348ef0ba7bd2fce9ea3352100298d04c29c459304f52dffb975a0f9b3",
+    "nonce": "9727fi"
+  },
+  "/linux/archives-links/": {
+    "page": "a0c27322bafce3264caba81316c5ec5a3d94d0ad94865b0d2128095036e90b16",
+    "nonce": "9txq3o"
+  },
+  "/linux/file-transfer/": {
+    "page": "ce586ea63297009d9c94479efb4ac9e2e6444ce27efa9e62ce5b144dada1efba",
+    "nonce": "4tdoks"
+  },
+  "/linux/filesystem/": {
+    "page": "4c5de53e00cd41f61347d56f7d8328bbfde80fd9b604bc6db571d00bd051e008",
+    "nonce": "8j7dot"
+  },
+  "/linux/finding-files/": {
+    "page": "e1edca04352ac692dbf8e396de4f9b5d5d90228e0dc365533bce6bb979a6f07f",
+    "nonce": "g0d8ak"
+  },
+  "/linux/getting-linux/": {
+    "page": "2de4152fe837e5902e001cf7c097e148453498d4951866851cf01e67bc099a34",
+    "nonce": "1gzc0r"
+  },
+  "/linux/ls/": {
+    "page": "700e46f7d5ba9890e349b6d5b86660c68dcb1339630573ceaf559cfd6f60ca5d",
+    "nonce": "39vj0e"
+  },
+  "/linux/managing-files/": {
+    "page": "fd3151b605c87baf57c55a7e25bf4d880284836303e0a34e2ed3e4d43bf441ec",
+    "nonce": "80vwco"
+  },
+  "/linux/networking/": {
+    "page": "147d3419603968493db12340f4607855bfec48bc9a1f40eebf0a76a795546550",
+    "nonce": "71oidv"
+  },
+  "/linux/permissions/": {
+    "page": "4b2b7d23d362aeb74f25b6d603d2a80d1f2f3bad80a1162985632dc0e828838f",
+    "nonce": "62b600"
+  },
+  "/linux/pipes-redirection/": {
+    "page": "e4e90aa47c66cebbe1810ae64133c337af1b467ee01eba474de8ad6ab5c0c9ee",
+    "nonce": "38sme4"
+  },
+  "/linux/processes/": {
+    "page": "86e2a3aeacc344b1683c22d150c477535f376a3ab78f0b68c0ad4e1e93b90f97",
+    "nonce": "ud65s7"
+  },
+  "/linux/project-organize-files/": {
+    "page": "94925d0ff4389354780cd258917b600ab62838708e00038be5d1abf8e6141b1d",
+    "nonce": "xjsdt"
+  },
+  "/linux/project-shared-folder/": {
+    "page": "349364bcb084fb051fcca7ef10a6628b864fc5747469e213fe854be4e1b1cb3c",
+    "nonce": "13myagj"
+  },
+  "/linux/project-ssh-backup/": {
+    "page": "e11842113e3c68a885bb6d226942dc35d30e06e2ddf11a429a9dee0ee8cf5aef",
+    "nonce": "8yhu1"
+  },
+  "/linux/reading-files/": {
+    "page": "91a4d8c79fac09efa220802edffd2c886edc541a4d8f7eb87da1e97ebef92e9a",
+    "nonce": "gxpv0m"
+  },
+  "/linux/sed-regex/": {
+    "page": "60370f2f62abcf0d7caea5ffc054f55953346e31a8ecd64acb575d32090b140e",
+    "nonce": "4z9l4n"
+  },
+  "/linux/signals-jobs/": {
+    "page": "ea45c91f534914124c5f67bc0af6bba3efdca563195e1ca41973823730cd73b0",
+    "nonce": "jxpms"
+  },
+  "/linux/special-permissions/": {
+    "page": "f603e8cfd3d2b2a6409f898f6c22df21ec254369cfabad27d7a4b0ab18fee897",
+    "nonce": "vwujt"
+  },
+  "/linux/ssh/": {
+    "page": "5bfb9320740f44cac47c54a1f79214b3eddb4f939a762da7f166a138f0c95094",
+    "nonce": "3qu8j3"
+  },
+  "/linux/terminal-skills/": {
+    "page": "6989800f2232d061f6765db05593789fd4fa0f466a86e0ec17eb4a10be7ac000",
+    "nonce": "2upn5a"
+  },
+  "/linux/the-shell/": {
+    "page": "d216bb07534cb559a289fb040a6d073767ea22597bf008f73189cd6ec0f0ec52",
+    "nonce": "1bhs29"
+  },
+  "/linux/users-groups/": {
+    "page": "16571811d4783f0f69f2d5e47edc0279ccff214a6aeb3629614a4f2fd813862f",
+    "nonce": "5jzf5q"
+  },
+  "/linux/vim/": {
+    "page": "3e5fb0154980343f6d77993edea3b9ad32e82e79ea3da887eb6049a53476baf1",
+    "nonce": "a4fvbf"
   },
   "/projects/badal/": {
-    "page": "15fd3ac6ed87e548d86651a7ca163f25a580af715a02b6a23363c5c55f2bd113",
-    "nonce": "5qkmh"
+    "page": "9bd0e366482cccf19f556c2e4de64cfdaaa7cff4902c8632451aeb3a40f2a9ea",
+    "nonce": "305fr8"
   },
   "/projects/chitra/": {
-    "page": "0300959978f0eeba47b59c59a35c41b181c6e132fadab48ac6df714fee8424c9",
-    "nonce": "4w3hx"
+    "page": "b2f869753092992230e76c4c31dc5f6897efd5642de6497195d48ed537e9fe79",
+    "nonce": "1lpji7"
   },
   "/projects/crispcast/": {
-    "page": "37f3a071b59ca1a5932d7cdc8c305850a4efe1d12cd7659a92584083834bd4be",
-    "nonce": "393ep1"
+    "page": "73462e6b7cfdc81e5d414991729f48108e090dcc487585f2a70426bd697e4c4d",
+    "nonce": "1pvr54"
+  },
+  "/projects/helm/": {
+    "page": "4b06d291923935ae1ba92a0b3b6e04f0ff695f9382cc2615c65886c60dc09d19",
+    "nonce": "2xmdng"
+  },
+  "/projects/houndui/": {
+    "page": "1acd0681c16b90359525ff65dcd42516593caf556ac5541cbaaa3c88011b0880",
+    "nonce": "gg9rob"
+  },
+  "/projects/mochitutor/": {
+    "page": "de176417fc96fec1cf1e634fe20c76e7f7df905df7a57ade6ef7bcda891656d8",
+    "nonce": "aqki7y"
+  },
+  "/projects/morphscreen/": {
+    "page": "099e9e7a9ef4d301465f34f91316420c7dc2fdc2d6d9bd365ba1eb7068209cad",
+    "nonce": "dfyie5"
   },
   "/projects/ndb/": {
-    "page": "c9c4dbcb20b48553ce5fbdb81bc281345655d9e030679408b7c6a0f1cac375f7",
-    "nonce": "aoat6"
+    "page": "741204acc9b6c01b484418c6e0b0d4682a95555752478d7c928fc33ed0d7875b",
+    "nonce": "5knq0b"
   },
   "/projects/protocale/": {
-    "page": "1be52faf0d3c930a0512ea62023e4c8773e632022e8044c7f0c0a185bbc326f1",
-    "nonce": "7dglcg"
+    "page": "a2255dc8c23d847dd729e2b4836e5ef4188dcd058be1bb94dd8ff62737d7eaca",
+    "nonce": "q10625"
   },
   "/projects/simple-lang/": {
-    "page": "198aca9b79dea09c038794f3c4a25acf2d0ba2a968eab034ee33fc8a50e30d98",
-    "nonce": "b6mwg4"
+    "page": "6d37f7961bb7b9f4cce382dbb53c097a754f796e976b20da6398b770b73a1ae5",
+    "nonce": "29i5te"
   },
   "/research/area-one/": {
-    "page": "275cc4b8cd56ad22e14943876cd039751829e1f74131cfe4723006032cecb41e",
-    "nonce": "1e2ggi"
+    "page": "34a649c5b71e8b8c91fb4ef7c4a98c0f3b7e0bf45b8300c3fb77539556b985ad",
+    "nonce": "bo48h3"
   },
   "/research/area-three/": {
-    "page": "087f42bfc26477fcc2671a1bc85d5bc5048fa45b494175fc131e407a1e07e34c",
-    "nonce": "avedi3"
+    "page": "a5a3ebe5f2690a6f90342307dbd407268d3a010a6234d4a0eb691f6ce2c98bce",
+    "nonce": "2c6p7d"
   },
   "/research/area-two/": {
-    "page": "40b40f805178f15a6454522d2b1687a0eca654ef1ffad948b38f99401459434e",
-    "nonce": "646kec"
+    "page": "e46388fdf3713d9ea3235020fce4dd867913a421fee9b77078e54cb400e37f94",
+    "nonce": "u32z9"
   },
   "/resume/": {
-    "page": "1f1eadd4ed09287724a307e845bc4b7019dab9c2a7024ae3e5cda397f27a3199",
-    "nonce": "8iv9nu"
+    "page": "4b6536137e2ce2266b05bb8c6849f6b858171bb3a865c2fcabd91b789cf0d7f7",
+    "nonce": "rsfqz"
   },
   "/work/company-one/": {
-    "page": "6aa037db17f20f0b46bd840df4e34ef9403492d1f0b635d1adfcfa5696b10ea9",
-    "nonce": "3sf4h5"
+    "page": "6633be34422a31b58ec10dd7c5384fb73e071a107fd67b7e0bb685ba4c6ec0fb",
+    "nonce": "1u4rxe"
   },
   "/work/company-two/": {
-    "page": "309b26eedffeef072634148e65c23998ad9879bf0cdf071717a51ed9037d0d59",
-    "nonce": "fr46sk"
+    "page": "c5f4d9405cf8f1cb983a2c1edbc7532b84880e278ab6f05112acd63a07feec1d",
+    "nonce": "6dz6vl"
+  },
+  "/work/hirecreative/": {
+    "page": "1b9eba0255dc88d3c1626a02c2b1e9097562bbbad66c04ec8804767fc853703f",
+    "nonce": "hgavkb"
   },
   "/writing/first-post/": {
-    "page": "679ac258d06211c95abca08fc20126160d3d772977c83245157bbf20c224dee6",
-    "nonce": "5micbq"
+    "page": "41ff6bfc642fdcfddb224e1d0296c3b45ed9c8a3713dafee124c952bbc14f570",
+    "nonce": "1j1njr"
   }
 }

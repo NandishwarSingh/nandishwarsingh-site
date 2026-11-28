@@ -1,0 +1,86 @@
+{
+  "lead": "A free Linux course from zero to running your own server: 30 lessons and 5 guided projects, in order. Every lesson has practice after each command and a bigger practice at the end, with answers you can open when you are done.",
+  "live": true,
+  "modules": [
+    {
+      "title": "Getting started",
+      "lessons": [
+        {"slug": "getting-linux", "title": "What Linux is and how to get it", "minutes": 45, "summary": "Kernels and distros, which one to pick, and an Ubuntu 26.04 machine of your own in a few minutes."},
+        {"slug": "the-shell", "title": "The shell, commands and getting help", "minutes": 40, "summary": "How a command is put together, and how to find out what any command does with man, help and --help."},
+        {"slug": "terminal-skills", "title": "Terminal speed: Tab, shortcuts, history and sudo", "minutes": 40, "summary": "Type less with Tab and shortcuts, reuse old commands, and run things as root safely."}
+      ]
+    },
+    {
+      "title": "Files and text",
+      "lessons": [
+        {"slug": "filesystem", "title": "The Linux filesystem and paths", "minutes": 40, "summary": "What lives in /etc, /var, /home and the rest, and moving around with absolute and relative paths."},
+        {"slug": "ls", "title": "Listing files: ls, file types and timestamps", "minutes": 35, "summary": "Read ls -l line by line, spot file types, and understand when a file was read, changed and modified."},
+        {"slug": "reading-files", "title": "Reading files: cat, less, head and tail", "minutes": 30, "summary": "Open small and huge files, jump around inside them, and follow a log as it grows."},
+        {"slug": "managing-files", "title": "Creating, copying, moving and deleting files", "minutes": 40, "summary": "touch, mkdir, cp, mv and rm, the flags that matter, and how not to delete the wrong thing."},
+        {"slug": "pipes-redirection", "title": "Pipes and redirection", "minutes": 40, "summary": "Send output into files and into other commands, and keep errors separate from results."},
+        {"slug": "finding-files", "title": "Finding files and text: find, locate and grep", "minutes": 50, "summary": "Find any file by name, size, age or owner, act on what you find, and search inside files."},
+        {"slug": "vim", "title": "Editing files with Vim", "minutes": 40, "summary": "Open, edit, save and quit, then the moves that make Vim fast."},
+        {"slug": "archives-links", "title": "Archives and links: tar, gzip, hard links and symlinks", "minutes": 40, "summary": "Pack and compress folders, and the difference between a hard link and a symlink."},
+        {"slug": "sed-regex", "title": "Editing text with sed and regular expressions", "minutes": 45, "summary": "Change text in files without opening them, using patterns that match exactly what you mean."}
+      ],
+      "project": {"slug": "project-organize-files", "title": "Clean up a messy folder", "minutes": 60, "summary": "Sort hundreds of files by type and age, search logs, archive the old ones and link the latest."}
+    },
+    {
+      "title": "Users and permissions",
+      "lessons": [
+        {"slug": "users-groups", "title": "Users and groups", "minutes": 40, "summary": "Where accounts live, adding and changing users and groups, and who is logged in."},
+        {"slug": "permissions", "title": "File permissions: chmod and chown", "minutes": 45, "summary": "Read rwx, set permissions with letters and numbers, and change who owns a file."},
+        {"slug": "special-permissions", "title": "Special permissions: SUID, SGID, sticky bit and umask", "minutes": 40, "summary": "The permission bits behind passwd, shared folders and /tmp, plus default permissions for new files."}
+      ],
+      "project": {"slug": "project-shared-folder", "title": "A shared team folder", "minutes": 50, "summary": "Three users, one group and a folder they can all work in without deleting each other's files."}
+    },
+    {
+      "title": "Processes",
+      "lessons": [
+        {"slug": "processes", "title": "Processes: ps, top and htop", "minutes": 40, "summary": "See what is running, who started it and what it is costing the machine."},
+        {"slug": "signals-jobs", "title": "Signals and jobs: kill, bg, fg and nohup", "minutes": 35, "summary": "Stop, pause and resume programs, and keep them running after you log out."}
+      ]
+    },
+    {
+      "title": "Networking and SSH",
+      "lessons": [
+        {"slug": "networking", "title": "Network basics: ip, static IPs and troubleshooting", "minutes": 45, "summary": "Read your addresses and routes, set a static IP with netplan, and find out why a connection fails."},
+        {"slug": "ssh", "title": "SSH: connecting, keys and a safer server", "minutes": 50, "summary": "Log in to another machine, switch from passwords to keys, and lock down the SSH server."},
+        {"slug": "file-transfer", "title": "Moving files over the network: scp, rsync and wget", "minutes": 40, "summary": "Copy files between machines, sync folders so only changes move, and download from the web."},
+        {"slug": "ports", "title": "Open ports: ss, lsof and nmap", "minutes": 35, "summary": "Find which programs are listening, on which ports, and what the outside world can see."}
+      ],
+      "project": {"slug": "project-ssh-backup", "title": "Backups between two machines over SSH", "minutes": 60, "summary": "Two machines, key-only SSH and an rsync backup you can run with one command."}
+    },
+    {
+      "title": "Software and containers",
+      "lessons": [
+        {"slug": "packages", "title": "Installing software: apt, dpkg and building from source", "minutes": 45, "summary": "Install, update and remove software, see what a package contains, and compile a program yourself."},
+        {"slug": "podman", "title": "Containers with Podman", "minutes": 45, "summary": "Run nginx in a container, group containers into pods, and keep data in volumes."}
+      ]
+    },
+    {
+      "title": "Running a system",
+      "lessons": [
+        {"slug": "cron", "title": "Scheduling jobs with cron", "minutes": 35, "summary": "Run commands every night, every Monday or every five minutes, and check that they ran."},
+        {"slug": "disks", "title": "Disks and filesystems: df, mount and dd", "minutes": 45, "summary": "See what is using space, make and mount a filesystem, and copy whole disks with dd."},
+        {"slug": "systemd", "title": "Services with systemd and systemctl", "minutes": 40, "summary": "Start, stop and enable services, read their logs, and write a service of your own."}
+      ],
+      "project": {"slug": "project-web-server", "title": "Run a web server like production", "minutes": 75, "summary": "nginx as a service, its data on its own disk, logs cleaned up by cron, and checks that it survives a reboot."}
+    },
+    {
+      "title": "Bash scripting",
+      "lessons": [
+        {"slug": "bash-basics", "title": "Bash scripting 1: variables, input and arguments", "minutes": 45, "summary": "Write and run your first scripts, store values, read input and accept arguments."},
+        {"slug": "bash-flow", "title": "Bash scripting 2: if, loops and case", "minutes": 50, "summary": "Make scripts decide and repeat: tests, if, for and while loops, and case."},
+        {"slug": "bash-functions", "title": "Bash scripting 3: functions, menus and arrays", "minutes": 50, "summary": "Split scripts into functions, build menus with select, and work with lists in arrays."}
+      ],
+      "project": {"slug": "project-health-check", "title": "A server health check script", "minutes": 75, "summary": "A script that checks disk, memory, services and ports, keeps a log and runs on a schedule."}
+    },
+    {
+      "title": "Going live",
+      "lessons": [
+        {"slug": "going-live", "title": "Going live: a firewall and a website on a VPS", "minutes": 90, "summary": "Rent a server, point a domain at it, put up a firewall and serve a website over HTTPS."}
+      ]
+    }
+  ]
+}

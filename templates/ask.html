@@ -1,0 +1,18 @@
+{{define "main"}}
+<link rel="stylesheet" href="/ask/morphscreen-0.1.1.css">
+<link rel="stylesheet" href="/ask/theme.css">
+<link rel="stylesheet" href="/ask/ask.css">
+<h1>Ask about my work</h1>
+<p>Ask anything about my work, my projects or this site. Answers come only from what this site says, and they can still be wrong: the <a href="/">resume</a> is the source of truth.</p>
+<p class="k">Made with <a href="https://morphscreen.com">MorphScreen</a>, the generative UI I build: answers are drawn as cards, timelines and tables while they stream.</p>
+<div class="sug" id="sug">{{range .Suggestions}}<button type="button" class="btn">{{.}}</button>{{end}}</div>
+<div id="thread"></div>
+<form id="ask" action="/ask/">
+<label class="k" for="q">Your question</label>
+<textarea id="q" name="q" rows="2" maxlength="500" required></textarea>
+<button class="btn">Ask</button>
+</form>
+<noscript><p>The chat needs JavaScript. Nothing else on this site uses it.</p></noscript>
+<p class="k note">Nothing you type is stored here. Your question and the last few answers go to MorphScreen, which sends them through OpenRouter to DeepSeek's model to be answered. Up to 10 questions an hour.</p>
+<script type="module" src="/ask/ask.js"></script>
+{{end}}

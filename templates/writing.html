@@ -1,0 +1,11 @@
+{{define "main"}}
+<p class="k"><a href="/">Home</a> / Writing</p>
+<h1>Writing</h1>
+{{if .List.Hidden}}<p>Yes, it's here, but it's hidden. Hidden from you, because, you know, there are some personal secrets in these writings!!</p>
+{{else}}<p>{{.List.Lead}}</p>
+{{if .List.Rows}}<ol>
+{{range .List.Rows}}<li><span class="i">{{.N}}</span><a href="/writing/{{.Slug}}/">{{.Title}}</a><b>{{.Date}}</b><span>{{.Excerpt}}</span><small>{{.Read}}</small></li>
+{{end}}</ol>
+{{else}}<p>Nothing here yet.</p>
+{{end}}{{if or .List.Prev .List.Next}}<p class="n">{{with .List.Prev}}<a href="{{.}}" rel="prev">&larr; Newer</a>{{else}}<span></span>{{end}}{{with .List.Next}}<a href="{{.}}" rel="next">Older &rarr;</a>{{end}}</p>
+{{end}}{{end}}{{end}}

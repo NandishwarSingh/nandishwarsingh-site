@@ -1,7 +1,7 @@
 (nandishwarsingh_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		Content-Security-Policy "default-src 'none'; script-src 'inline-speculation-rules'; style-src 'sha256-/AbDie3i5hU4BIdk5nq9JIQtxlsG+6QJ4LBUdftymZ8=' 'sha256-6sUVJO6Gevh/aR8DGN6iGkKaD+PcXSjx5V5PciMNwnY=' 'sha256-kzphSwtxSrNlZdQChPIpPb6oNbvs50WTnb3AcxMFBgs=' 'sha256-/n4Tqy0vwZwLWxuvp9ZQuVPw6YX5+fAv3sXSAb9zxZE='; img-src data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules'; style-src 'self' 'sha256-xfnIZ2d5ATuNHMmV/NhALhYgiGvoSYC5edkAEJChP+o=' 'sha256-2XTJIOmA3+8MmCUimn1w/uGsRFzb8DQ2Enmzdu8pkhg=' 'sha256-p2li3CiuF/DSSw/rmomC7V8YKqSyjR2+RH+r5kZWY/k=' 'sha256-406TsNn48h93F/CEsMrnkRE9TnltqZcz4MXH/HQyH5E=' 'sha256-8jsC37x8bGyXkTMRK3KXV1v2UPLvUGhRAippFhq1s04=' 'sha256-WWqsG6aC7wn0a2dk4pNdsraojaV1HFNFhL6IlP6XWnE=' 'sha256-gSxDK1C64hc2zlkCNmfKlZpNBwoJ/ZVqwmUShsdxZvM='; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "same-origin"
@@ -35,12 +35,38 @@ nandishwarsingh.com {
 	import nandishwarsingh_headers
 
 	root * /srv/nandishwarsingh-web
+	root /writing* /srv/nandishwarsingh-blog-web
+
+	# The resume is the home page now.
+	redir /resume / permanent
+	redir /resume/ / permanent
+	redir /projects/houndui /projects/morphscreen/ permanent
+	redir /projects/houndui/ /projects/morphscreen/ permanent
 
 	handle /contact/send {
 		request_body {
 			max_size 8KB
 		}
 		reverse_proxy host.containers.internal:8083
+	}
+
+	# The chat on /ask/: cmd/ask answers through the MorphScreen API and
+	# streams server-sent events, so nothing may buffer them.
+	handle /api/ask {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy host.containers.internal:8085 {
+			flush_interval -1
+		}
+	}
+
+	# The writing section: a private editor that rebuilds /writing/.
+	handle /admin* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy host.containers.internal:8084
 	}
 
 	@unsafe not method GET HEAD
@@ -53,6 +79,12 @@ nandishwarsingh.com {
 		header Use-As-Dictionary `match="/*", match-dest=("document")`
 		header Cache-Control "public, max-age=3600"
 		header Content-Type "application/octet-stream"
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	handle /writing* {
 		file_server {
 			precompressed br gzip
 		}
